@@ -38,6 +38,7 @@ async function loadData() {
 
 function setBike(id) {
   state.selectedBike = id || null;
+  state.codesBrand = null; // a bike choice resets the Codes-page brand override
   if (id) localStorage.setItem("ridefix.bike", id);
   else localStorage.removeItem("ridefix.bike");
   render();
@@ -321,41 +322,46 @@ function codesView() {
   const codeSearch = "https://www.google.com/search?q=" + encodeURIComponent((subject + (isEv ? " error code meaning" : " FI error code list meaning")).trim());
   const ytSearch = "https://www.youtube.com/results?search_query=" + encodeURIComponent((subject + (isEv ? " error code fix" : " FI light read error code")).trim());
 
-  const C = state.codes || { tables: {}, notes: {}, caveat: "" };
+  const C = state.codes || { tables: {}, notes: {}, caveat: "", obdNote: "" };
   const bikeBrand = (() => {
     const b = state.selectedBike ? state.bikeById[state.selectedBike] : null;
     return b && b.id !== "generic" && b.powertrain !== "ev" ? b.brand : null;
   })();
   const brand = state.codesBrand || bikeBrand;
-  const brandOrder = ["Honda", "Yamaha", "Suzuki", "Bajaj", "TVS", "Hero", "Royal Enfield", "KTM", "Jawa"];
+  const brandOrder = ["OBD-II", "Honda", "Yamaha", "Suzuki", "Bajaj", "TVS", "Hero", "Royal Enfield", "KTM", "Jawa"];
   const chips = brandOrder
     .map((bn) => `<button class="cbrand ${bn === brand ? "on" : ""}" data-brand="${esc(bn)}" type="button">${esc(bn)}</button>`)
     .join("");
 
+  const renderTable = (t) => {
+    const rows = t.codes
+      .map((x) => `<tr><td class="cc">${esc(x.c)}</td><td>${esc(x.area)}</td><td class="cm">${esc(x.meaning)}</td></tr>`)
+      .join("");
+    const src = (t.sources || [])
+      .map((s) => `<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>`).join(" &middot; ");
+    return `<strong>${esc(t.label)}</strong>
+      <p class="muted">${esc(t.read)}</p>
+      <div class="tablewrap"><table class="codes"><thead><tr><th>Code</th><th>Area</th><th>What it usually means</th></tr></thead><tbody>${rows}</tbody></table></div>
+      ${C.obdNote ? `<p class="muted small">${esc(C.obdNote)}</p>` : ""}
+      <p class="muted small">${esc(C.caveat)}</p>
+      ${src ? `<p class="muted small">Sources: ${src}</p>` : ""}`;
+  };
+
   let brandPanel;
   if (!brand) {
     brandPanel = `<div class="panel">
-      <strong>Your brand's fault-code table</strong>
+      <strong>Fault-code tables by brand</strong>
       <div class="chips cbrands">${chips}</div>
-      <p class="muted">Pick your brand to see its code table${bikeBrand ? "" : ", or choose your bike above"}. Honda, Yamaha and Suzuki publish readable code lists; other brands store a code only a scanner can read.</p>
+      <p class="muted">Pick your brand${bikeBrand ? "" : " (or choose your bike above)"}. Honda, Yamaha and Suzuki have their own code lists; every BS6 bike also reads the <strong>standard OBD-II</strong> P-codes.</p>
     </div>`;
   } else {
     const t = C.tables[brand];
     const n = C.notes[brand];
     let inner;
     if (t) {
-      const rows = t.codes
-        .map((x) => `<tr><td class="cc">${esc(x.c)}</td><td>${esc(x.area)}</td><td class="cm">${esc(x.meaning)}</td></tr>`)
-        .join("");
-      const src = (t.sources || [])
-        .map((s) => `<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>`).join(" &middot; ");
-      inner = `<strong>${esc(t.label)}</strong>
-        <p class="muted">${esc(t.read)}</p>
-        <div class="tablewrap"><table class="codes"><thead><tr><th>Code</th><th>Area</th><th>What it usually means</th></tr></thead><tbody>${rows}</tbody></table></div>
-        <p class="muted small">${esc(C.caveat)}</p>
-        ${src ? `<p class="muted small">Sources: ${src}</p>` : ""}`;
+      inner = renderTable(t);
     } else if (n) {
-      inner = `<strong>${esc(brand)}</strong><p>${esc(n)}</p>`;
+      inner = `<strong>${esc(brand)}</strong><p>${esc(n.text)}</p>` + (n.obd && C.tables["OBD-II"] ? renderTable(C.tables["OBD-II"]) : "");
     } else {
       inner = `<strong>${esc(brand)}</strong><p class="muted">No code table yet for this brand.</p>`;
     }

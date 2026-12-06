@@ -1,5 +1,5 @@
 // RideFix service worker - caches the app shell + data so it works offline.
-const CACHE = "ridefix-v4";
+const CACHE = "ridefix-v5";
 const ASSETS = [
   "./",
   "index.html",

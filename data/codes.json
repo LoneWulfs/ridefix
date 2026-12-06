@@ -1,9 +1,42 @@
 {
   "caveat": "Codes and the exact way to read them vary by model and year. Treat this as a guide and confirm against your model's service manual before replacing parts. Clearing a code without fixing the cause just brings it back.",
+  "obdNote": "P0xxx codes are SAE-standard - they mean the same on any OBD-II bike. P1xxx codes are manufacturer-specific, so look those up for your exact brand/model.",
   "tables": {
+    "OBD-II": {
+      "label": "Standard OBD-II P-codes (BS6 / 2020+ bikes)",
+      "read": "Almost every BS6 (2020+) FI bike is OBD-II and stores faults as P-codes. Read them with a cheap OBD-II / ELM327 reader on the diagnostic port, or a dealer scanner. The P0xxx codes below are standardized across brands.",
+      "codes": [
+        { "c": "P0105", "area": "MAP sensor circuit", "meaning": "Manifold pressure circuit fault - poor fuelling, rough running." },
+        { "c": "P0107", "area": "MAP sensor low", "meaning": "Pressure signal too low (often a short to ground or unplugged sensor)." },
+        { "c": "P0108", "area": "MAP sensor high", "meaning": "Pressure signal too high." },
+        { "c": "P0112", "area": "IAT sensor low", "meaning": "Intake air temp signal too low." },
+        { "c": "P0113", "area": "IAT sensor high", "meaning": "Intake air temp signal too high (often disconnected sensor)." },
+        { "c": "P0117", "area": "ECT sensor low", "meaning": "Coolant temp signal too low." },
+        { "c": "P0118", "area": "ECT sensor high", "meaning": "Coolant temp signal too high - hard start, fan errors." },
+        { "c": "P0122", "area": "TPS low", "meaning": "Throttle position signal too low - jerky, stalling." },
+        { "c": "P0123", "area": "TPS high", "meaning": "Throttle position signal too high." },
+        { "c": "P0130", "area": "O2 sensor circuit", "meaning": "Oxygen sensor (bank 1) circuit fault - mixture off." },
+        { "c": "P0131", "area": "O2 sensor low", "meaning": "Oxygen sensor voltage stuck low (lean / wiring)." },
+        { "c": "P0132", "area": "O2 sensor high", "meaning": "Oxygen sensor voltage stuck high (rich / wiring)." },
+        { "c": "P0201", "area": "Injector circuit (cyl 1)", "meaning": "Injector 1 circuit fault - weak running/no-start." },
+        { "c": "P0230", "area": "Fuel pump primary circuit", "meaning": "Fuel pump or relay circuit - cranks but won't fire, cut-outs." },
+        { "c": "P0335", "area": "Crank position sensor", "meaning": "No/abnormal crank signal - no-start or sudden stalls." },
+        { "c": "P0340", "area": "Cam position sensor", "meaning": "Cam timing signal fault - hard start, misfire." },
+        { "c": "P0351", "area": "Ignition coil A", "meaning": "Coil 1 primary/secondary circuit - misfire." },
+        { "c": "P0420", "area": "Catalyst efficiency", "meaning": "Cat converter below threshold (or a lazy O2 sensor)." },
+        { "c": "P0480", "area": "Cooling fan 1 circuit", "meaning": "Radiator fan control fault - overheating risk in traffic." },
+        { "c": "P0505", "area": "Idle control system", "meaning": "Idle air/speed control fault - stalling, hunting idle." },
+        { "c": "P0562", "area": "System voltage low", "meaning": "Charging/battery voltage low - weak battery or charging fault." },
+        { "c": "P0615", "area": "Starter relay circuit", "meaning": "Starter relay control circuit fault." }
+      ],
+      "sources": [
+        { "t": "OBD-II P-code list (TroubleCodes.net)", "u": "https://www.troublecodes.net/pcodes/" },
+        { "t": "OBD-II trouble code definitions (2CarPros)", "u": "https://2carpros.com/trouble_codes/obd2/" }
+      ]
+    },
     "Honda": {
       "label": "Honda PGM-FI (blink code)",
-      "read": "The MIL (engine) light blinks the code: a long blink = ten, a short blink = one (so 2 long + 5 short = 25). With several faults, the lowest number shows first. Reading stored/past codes needs the service-check connector (DLC) shorted with the manual's procedure.",
+      "read": "The MIL (engine) light blinks the code: a long blink = ten, a short blink = one (so 2 long + 5 short = 25). With several faults, the lowest number shows first. Reading stored/past codes needs the service-check connector (DLC) shorted with the manual's procedure. (BS6 Hondas also read standard OBD-II P-codes - see the OBD-II tab.)",
       "codes": [
         { "c": "1", "area": "MAP sensor", "meaning": "Manifold pressure signal wrong - rough running, poor fuelling." },
         { "c": "7", "area": "ECT / EOT sensor", "meaning": "Coolant/oil temp signal fault - fuelling and fan errors, hard start." },
@@ -23,7 +56,7 @@
     },
     "Yamaha": {
       "label": "Yamaha FI (dash fault code)",
-      "read": "Enter diagnostic mode (ignition off, then hold the model's button combo while switching on - it varies) and the fault shows as a 2-digit number on the dash. Many Yamahas also light the EFI/engine warning lamp.",
+      "read": "Enter diagnostic mode (ignition off, then hold the model's button combo while switching on - it varies) and the fault shows as a 2-digit number on the dash. Many Yamahas also light the EFI/engine warning lamp. (BS6 Yamahas also read standard OBD-II P-codes - see the OBD-II tab.)",
       "codes": [
         { "c": "12", "area": "Crank position sensor", "meaning": "No or abnormal signal - may not start." },
         { "c": "13", "area": "Intake air pressure sensor", "meaning": "Open or short circuit." },
@@ -42,7 +75,7 @@
     },
     "Suzuki": {
       "label": "Suzuki FI (C-code, dealer/SDS mode)",
-      "read": "Shows a C-code in Dealer/SDS mode (set the mode-select coupler, ignition on). C00 means no fault stored. Cylinder numbers in the names differ by model.",
+      "read": "Shows a C-code in Dealer/SDS mode (set the mode-select coupler, ignition on). C00 means no fault stored. Cylinder numbers in the names differ by model. (BS6 Suzukis also read standard OBD-II P-codes - see the OBD-II tab.)",
       "codes": [
         { "c": "C00", "area": "No fault", "meaning": "No fault stored - system healthy." },
         { "c": "C11", "area": "Camshaft position sensor (CMP)", "meaning": "Cam timing signal fault." },
@@ -69,11 +102,11 @@
     }
   },
   "notes": {
-    "KTM": "KTM (Duke / RC) uses a Bosch engine-management system: it lights an engine warning and stores an OBD-style fault code, but there is no DIY blink pattern. The code is read with a scanner - a KTM dealer, or an OBD tool on the diagnostic port. Note when it happens and what the bike does, and don't keep riding if it cuts out.",
-    "Bajaj": "Bajaj DTS-Fi bikes light the engine/FI lamp and store a fault, but Bajaj does not publish a standard blink-code table publicly - a dealer scanner reads the exact code. Note the behaviour (stalling, limp mode, no-start) and search your exact model with 'FI light'.",
-    "TVS": "TVS FI bikes light the MIL/engine lamp and store a fault that a dealer scanner reads; there is no reliable public blink-code table. Note the symptom and search your exact model.",
-    "Hero": "Hero FI bikes light the engine lamp; the stored code is read by a dealer scanner. Some older Hero FI shared Honda's PGM-FI logic, but don't rely on that - confirm against your model.",
-    "Royal Enfield": "Royal Enfield EFI (BS6) bikes light the engine/service lamp and store a code read by the dealer scanner; newer models may surface alerts in the app/Tripper. There is no reliable public blink-code table - note the behaviour and see a dealer if it stays on.",
-    "Jawa": "Jawa / Yezdi FI bikes light the engine lamp and store a code read by a dealer scanner. There is no public blink-code table - note the behaviour and get it scanned."
+    "KTM": { "obd": true, "text": "KTM (Duke / RC) is OBD-II: it lights a yellow engine warning and stores a standard P-code. KTM's own tool reads it, but a generic OBD-II / ELM327 reader works too. Some KTM-specific faults use P1xxx codes (e.g. P1100) - look those up for your model. Standard codes below:" },
+    "Bajaj": { "obd": true, "text": "Bajaj BS6 (2020+) FI bikes are OBD-II and store standard P-codes - read them with an OBD-II reader or Bajaj's diagnostic tool. Older DTS-Fi bikes used a brand-specific MIL blink method a dealer reads. Standard codes below:" },
+    "TVS": { "obd": true, "text": "TVS BS6 FI bikes are OBD-II (the MIL even blinks for a detected misfire on OBD-II models) and store standard P-codes - read them with an OBD-II reader or a TVS dealer tool. Standard codes below:" },
+    "Hero": { "obd": true, "text": "Hero BS6 FI bikes are OBD-II and store standard P-codes - read them with an OBD-II reader or a Hero dealer tool. (Some older Hero FI shared Honda's PGM-FI logic.) Standard codes below:" },
+    "Royal Enfield": { "obd": true, "text": "Royal Enfield EFI bikes are OBD-II; the service manuals map faults to P-codes (O2, MAP, misfire, relays and so on). Read with an OBD-II reader or the dealer tool; newer models also surface alerts in the app. Standard codes below:" },
+    "Jawa": { "obd": true, "text": "Jawa / Yezdi BS6 FI bikes are OBD-II and store standard P-codes - read them with an OBD-II reader or a dealer tool. Standard codes below:" }
   }
 }

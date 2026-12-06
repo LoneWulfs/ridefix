@@ -24,10 +24,10 @@ figure out *what's likely wrong* and *what you can safely check or fix yourself*
   warning light, horn, indicators, speedo, charging — plus a **brand-by-brand
   error-code reference**: real, sourced FI code tables for **Honda** (PGM-FI
   blink codes), **Yamaha** (dash fault codes) and **Suzuki** (C-codes / dealer
-  mode), honest "scanner-read, no public blink table" notes for the brands that
-  don't publish one (Bajaj, TVS, Hero, Royal Enfield, KTM, Jawa), and
-  display/BMS guidance for EVs. Codes vary by model/year, so each table says so
-  and links its sources.
+  mode); a **standard OBD-II P-code table** that applies to every BS6 (2020+)
+  bike and is shown for the OBD-II brands (Bajaj, TVS, Hero, Royal Enfield, KTM,
+  Jawa); and display/BMS guidance for EVs. Codes vary by model/year, so each
+  table says so and links its sources.
 - **Petrol & electric.** 45+ common India models — commuters, sportbikes,
   cruisers and scooters (Splendor, Activa, Shine, Pulsar, Classic 350, Apache,
   FZ, R15, Duke, Dominar, Himalayan…) **plus EV scooters** (Ola S1, Ather 450,
