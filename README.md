@@ -10,18 +10,31 @@ figure out *what's likely wrong* and *what you can safely check or fix yourself*
 
 ## What it does
 
-- **Symptom → causes.** Choose a problem ("won't start", "chain noise", "low
-  mileage", "brakes weak"…) and get the likely causes ordered most-common-first,
-  each with a **Check** and a **Fix**, and a clear "see a mechanic" flag where it
-  matters.
-- **Know your bike.** Pick from common India models (Splendor, Activa, Shine,
-  Pulsar, Classic 350, Apache, FZ, R15, Duke, Access…) for model-specific notes
-  and the issues that bike tends to have. Not listed? "Other" covers the
-  universal stuff.
+- **Diagnose by symptoms.** Tick *everything* you notice ("won't start" + "dim
+  lights" + "battery keeps dying") and RideFix ranks the single cause that best
+  explains the whole combination — a weak battery here — above causes that only
+  explain part of it. Each result shows which of your symptoms point to it.
+- **Symptom → causes.** Or just pick one problem and get the likely causes
+  ordered most-common-first, each with a **Check**, a **Fix**, the **part**
+  involved, and a clear "see a mechanic" flag where it matters.
+- **Fix videos & guides.** Every cause has **Watch fix videos** and **Read
+  guides** buttons that open a live YouTube / web search pre-filled with your bike
+  and the exact problem — so the results are always current, never dead links.
+- **Electronics & error codes.** Covers the electrical/sensor side too — FI
+  warning light, horn, indicators, speedo, charging — plus a **FI / engine
+  error-code** reference explaining the MIL blink codes and what each fault area
+  means.
+- **Know your bike.** 30+ common India models (Splendor, Activa, Shine, Pulsar,
+  Classic 350, Apache, FZ, R15, Duke, Dominar, Himalayan, Jupiter, NTorq…) for
+  model-specific notes and the issues that bike tends to have. Not listed?
+  "Other" covers the universal stuff.
+- **Feedback.** Mark any fix 👍/👎 (saved on your device) and report a wrong or
+  missing problem in one tap.
 - **Roadside quick help.** One tap to the emergencies: won't start, puncture,
-  overheating, weak brakes.
+  overheating, weak brakes, FI light.
 - **100% offline.** After the first load it's cached on your phone — no signal
-  needed at the roadside. No accounts, no tracking, no ads.
+  needed at the roadside. No accounts, no tracking, no ads. (The video/guide
+  search links do need a connection, since they open live search results.)
 
 ## Install on your phone
 
@@ -41,15 +54,21 @@ python -m http.server 8000
 
 ## The knowledge base
 
-The bike models and troubleshooting content live in two editable JSON files:
+The bike models and troubleshooting content live in three editable JSON files:
 
-- [`data/bikes.json`](data/bikes.json) — models, types, and model-specific notes
-- [`data/symptoms.json`](data/symptoms.json) — symptoms → causes (check, fix,
-  likelihood, severity, see-mechanic)
+- [`data/bikes.json`](data/bikes.json) — models, types, FI flag, and
+  model-specific notes
+- [`data/symptoms.json`](data/symptoms.json) — each symptom links to the causes
+  that explain it, with a per-symptom likelihood
+- [`data/causes.json`](data/causes.json) — the canonical causes (part, check,
+  fix, severity, see-mechanic, video search seed, error-code note). Because
+  symptoms *reference* causes by id, one cause (e.g. a weak battery) can be shared
+  across many symptoms — which is exactly what powers the multi-symptom ranking.
 
 This is a **curated** knowledge base for the most common bikes, built to be
 accurate and genuinely useful — not a scraped list of every bike ever. It's easy
-to extend: add a model or a symptom to the JSON and it shows up automatically.
+to extend: add a model, a symptom, or a cause to the JSON and it shows up
+automatically.
 
 **Contributions welcome** — especially more models and real-world fixes. Open an
 issue or PR. Always check your owner's manual for exact specs (oil grade, tyre

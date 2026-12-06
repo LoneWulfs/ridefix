@@ -1,482 +1,216 @@
 [
-  {
-    "id": "wont-start",
-    "title": "Bike won't start",
-    "category": "Starting & Electrical",
+  { "id": "wont-start", "title": "Bike won't start", "category": "Starting & Electrical",
     "keywords": ["no start", "dead", "self start", "crank", "not starting", "kick"],
     "causes": [
-      {
-        "title": "Weak or dead battery",
-        "likelihood": "high",
-        "check": "Self-start only clicks or is sluggish, horn and indicators are weak, headlight dims while cranking.",
-        "fix": "Try the kick-start. Charge the battery; clean and tighten the terminals. In India's heat batteries often last only 2-3 years, so an old one likely needs replacing.",
-        "severity": "low",
-        "seeMechanic": false
-      },
-      {
-        "title": "Engine kill switch is OFF / side-stand down",
-        "likelihood": "high",
-        "check": "Check the red kill switch (RUN position) and that the side-stand is fully up. Many bikes won't start in gear with the stand down.",
-        "fix": "Set the kill switch to RUN, raise the side-stand, pull the clutch, and put it in neutral. Free, instant fix if this was it.",
-        "severity": "low",
-        "seeMechanic": false
-      },
-      {
-        "title": "No fuel reaching the engine",
-        "likelihood": "medium",
-        "check": "Check the fuel gauge; on carburetted bikes check the petcock is ON/RES. Smell for flooding after many start attempts.",
-        "fix": "Add fuel or switch to reserve. If flooded, wait a few minutes with throttle fully open while cranking, then retry.",
-        "severity": "low",
-        "seeMechanic": false
-      },
-      {
-        "title": "Fouled or faulty spark plug",
-        "likelihood": "medium",
-        "check": "Engine cranks but never fires. A wet, black, or heavily deposited plug points here.",
-        "fix": "Remove, clean, and re-gap the plug, or swap a spare. A plug is cheap to carry. If it keeps fouling, get the mixture checked.",
-        "severity": "low",
-        "seeMechanic": false
-      },
-      {
-        "title": "Starter motor or wiring fault",
-        "likelihood": "low",
-        "check": "Battery is good but pressing start does nothing (no click) or the starter spins without turning the engine.",
-        "fix": "Check the starter relay and connections. This usually needs a mechanic.",
-        "severity": "medium",
-        "seeMechanic": true
-      }
-    ]
-  },
-  {
-    "id": "starts-then-dies",
-    "title": "Starts but stalls / dies immediately",
-    "category": "Engine & Performance",
+      { "id": "weak-battery", "likelihood": "high" },
+      { "id": "kill-switch-sidestand", "likelihood": "high" },
+      { "id": "no-fuel", "likelihood": "medium" },
+      { "id": "fouled-plug", "likelihood": "medium" },
+      { "id": "ignition-coil-cdi", "likelihood": "low" },
+      { "id": "starter-fault", "likelihood": "low" }
+    ] },
+
+  { "id": "starts-then-dies", "title": "Starts but stalls / dies immediately", "category": "Engine & Performance",
     "keywords": ["stalls", "dies", "cuts off", "shuts off", "won't idle", "idle"],
     "causes": [
-      {
-        "title": "Choke / cold-start mixture wrong",
-        "likelihood": "high",
-        "check": "Happens mainly on a cold engine; fine once warm.",
-        "fix": "Use the choke (or fast-idle) when cold and turn it off as it warms. If always needed, the idle/mixture needs adjustment.",
-        "severity": "low",
-        "seeMechanic": false
-      },
-      {
-        "title": "Idle set too low / dirty carburettor or throttle body",
-        "likelihood": "high",
-        "check": "Idle RPM drops and the engine dies when you let go of the throttle, especially in traffic.",
-        "fix": "Raise the idle slightly via the idle screw. If it keeps dying, the carb/throttle body likely needs cleaning.",
-        "severity": "low",
-        "seeMechanic": false
-      },
-      {
-        "title": "Clogged fuel flow or dirty air filter",
-        "likelihood": "medium",
-        "check": "Loss of power with stalling; a very dirty air filter chokes the engine.",
-        "fix": "Clean or replace the air filter. If fuel starves at higher throttle, get the fuel line/filter checked.",
-        "severity": "low",
-        "seeMechanic": false
-      }
-    ]
-  },
-  {
-    "id": "low-mileage",
-    "title": "Poor mileage / fuel economy dropped",
-    "category": "Fuel & Mileage",
+      { "id": "choke-coldstart", "likelihood": "high" },
+      { "id": "low-idle-carb", "likelihood": "high" },
+      { "id": "clogged-fuel-system", "likelihood": "medium" },
+      { "id": "dirty-air-filter", "likelihood": "medium" },
+      { "id": "fi-sensor-fault", "likelihood": "low" }
+    ] },
+
+  { "id": "low-mileage", "title": "Poor mileage / fuel economy dropped", "category": "Fuel & Mileage",
     "keywords": ["mileage", "average", "fuel", "petrol", "economy", "kmpl"],
     "causes": [
-      {
-        "title": "Dirty air filter",
-        "likelihood": "high",
-        "check": "Mileage falls gradually; filter looks grey/black and clogged.",
-        "fix": "Clean (foam type) or replace the air filter. One of the cheapest, biggest mileage wins.",
-        "severity": "low",
-        "seeMechanic": false
-      },
-      {
-        "title": "Under-inflated tyres",
-        "likelihood": "high",
-        "check": "Tyres look low; last checked weeks ago. Low pressure raises rolling resistance.",
-        "fix": "Set pressures to the sticker/manual spec. Check cold, weekly.",
-        "severity": "low",
-        "seeMechanic": false
-      },
-      {
-        "title": "Dirty spark plug or overdue service",
-        "likelihood": "medium",
-        "check": "Rough running, hard starting, and poor pickup alongside low mileage.",
-        "fix": "Clean/replace the plug and do the due service (oil, filter, carb/injector clean).",
-        "severity": "low",
-        "seeMechanic": false
-      },
-      {
-        "title": "Dragging brakes or chain too tight",
-        "likelihood": "medium",
-        "check": "Wheel doesn't spin freely; brake disc/drum hot after a ride; chain has no slack.",
-        "fix": "Free up the brake and set correct chain slack (usually 20-30 mm; check manual).",
-        "severity": "medium",
-        "seeMechanic": false
-      },
-      {
-        "title": "Aggressive riding / constant braking",
-        "likelihood": "medium",
-        "check": "Lots of hard acceleration and stop-go traffic.",
-        "fix": "Smooth, steady throttle and anticipating stops improves mileage noticeably.",
-        "severity": "low",
-        "seeMechanic": false
-      }
-    ]
-  },
-  {
-    "id": "chain-noise",
-    "title": "Chain noise / jerky drive",
-    "category": "Transmission & Clutch",
+      { "id": "dirty-air-filter", "likelihood": "high" },
+      { "id": "tyre-pressure", "likelihood": "high" },
+      { "id": "fouled-plug", "likelihood": "medium" },
+      { "id": "overdue-service", "likelihood": "medium" },
+      { "id": "dragging-brake", "likelihood": "medium" },
+      { "id": "aggressive-riding", "likelihood": "medium" },
+      { "id": "chain-slack", "likelihood": "low" }
+    ] },
+
+  { "id": "chain-noise", "title": "Chain noise / jerky drive", "category": "Transmission & Clutch",
     "keywords": ["chain", "sprocket", "jerk", "clunk", "noise", "rattle"],
     "causes": [
-      {
-        "title": "Dry or dirty chain",
-        "likelihood": "high",
-        "check": "Chain looks dry, rusty, or caked with grime; squeaks or rattles.",
-        "fix": "Clean and lube the chain (every ~500 km, more in monsoon). Never ride a dry chain.",
-        "severity": "low",
-        "seeMechanic": false
-      },
-      {
-        "title": "Chain slack wrong (too loose/tight)",
-        "likelihood": "high",
-        "check": "Jerky power delivery; chain slaps the swingarm or has almost no play.",
-        "fix": "Adjust to spec slack (commonly 20-30 mm). Too tight wears sprockets and kills mileage.",
-        "severity": "medium",
-        "seeMechanic": false
-      },
-      {
-        "title": "Worn chain and sprockets",
-        "likelihood": "medium",
-        "check": "Chain can be pulled away from the rear sprocket; teeth look hooked/sharp.",
-        "fix": "Replace the chain and sprockets as a set. Don't mix a new chain with worn sprockets.",
-        "severity": "medium",
-        "seeMechanic": true
-      }
-    ]
-  },
-  {
-    "id": "clutch-gears",
-    "title": "Clutch slips or gears hard to shift",
-    "category": "Transmission & Clutch",
+      { "id": "dry-chain", "likelihood": "high" },
+      { "id": "chain-slack", "likelihood": "high" },
+      { "id": "worn-chain-sprockets", "likelihood": "medium" }
+    ] },
+
+  { "id": "clutch-gears", "title": "Clutch slips or gears hard to shift", "category": "Transmission & Clutch",
     "keywords": ["clutch", "slip", "gear", "shift", "false neutral", "hard gear"],
     "causes": [
-      {
-        "title": "Clutch cable play wrong",
-        "likelihood": "high",
-        "check": "Too much free play = incomplete engagement; too little = slipping/dragging.",
-        "fix": "Set clutch lever free play (about 10-15 mm at the lever). Lubricate the cable.",
-        "severity": "low",
-        "seeMechanic": false
-      },
-      {
-        "title": "Wrong or worn-out engine oil",
-        "likelihood": "high",
-        "check": "Hard shifting and false neutrals, often with overdue oil. Wet clutches share engine oil.",
-        "fix": "Change to the manufacturer-spec oil at the right interval. Wrong-grade oil causes shifting problems.",
-        "severity": "low",
-        "seeMechanic": false
-      },
-      {
-        "title": "Worn clutch plates",
-        "likelihood": "medium",
-        "check": "Revs rise but speed doesn't (slipping), especially uphill or in high gear.",
-        "fix": "Clutch plates need replacing - a mechanic job.",
-        "severity": "medium",
-        "seeMechanic": true
-      }
-    ]
-  },
-  {
-    "id": "brakes-weak",
-    "title": "Brakes weak, spongy, or squealing",
-    "category": "Brakes",
+      { "id": "clutch-play", "likelihood": "high" },
+      { "id": "wrong-oil-grade", "likelihood": "high" },
+      { "id": "worn-clutch-plates", "likelihood": "medium" }
+    ] },
+
+  { "id": "brakes-weak", "title": "Brakes weak, spongy, or squealing", "category": "Brakes",
     "keywords": ["brake", "spongy", "squeal", "no braking", "soft", "disc", "drum"],
     "causes": [
-      {
-        "title": "Worn brake pads or shoes",
-        "likelihood": "high",
-        "check": "Poor bite, metallic squeal, lever/pedal travels far before biting.",
-        "fix": "Replace pads/shoes. Brakes are safety-critical - don't delay.",
-        "severity": "high",
-        "seeMechanic": true
-      },
-      {
-        "title": "Brake free-play / cable adjustment (drum)",
-        "likelihood": "medium",
-        "check": "Lever or pedal has too much travel before anything happens.",
-        "fix": "Adjust the drum brake free-play to spec. If it won't hold adjustment, get it inspected.",
-        "severity": "medium",
-        "seeMechanic": false
-      },
-      {
-        "title": "Air in the line or low fluid (disc)",
-        "likelihood": "medium",
-        "check": "Spongy lever that firms up if pumped; fluid low or dark.",
-        "fix": "A disc brake that feels spongy needs bleeding/fluid service by a mechanic. Do not ride hard until fixed.",
-        "severity": "high",
-        "seeMechanic": true
-      }
-    ]
-  },
-  {
-    "id": "overheating",
-    "title": "Engine overheating / loss of power when hot",
-    "category": "Engine & Performance",
+      { "id": "worn-pads-shoes", "likelihood": "high" },
+      { "id": "brake-freeplay", "likelihood": "medium" },
+      { "id": "brake-fluid-air", "likelihood": "medium" }
+    ] },
+
+  { "id": "overheating", "title": "Engine overheating / loses power when hot", "category": "Engine & Performance",
     "keywords": ["overheat", "hot", "temperature", "coolant", "seize"],
     "causes": [
-      {
-        "title": "Low or old engine oil",
-        "likelihood": "high",
-        "check": "Oil low on the dipstick/window, or long overdue. Engine feels hot and noisy.",
-        "fix": "Top up / change oil immediately. Running low on oil can seize the engine.",
-        "severity": "high",
-        "seeMechanic": false
-      },
-      {
-        "title": "Heavy stop-go traffic / idling",
-        "likelihood": "high",
-        "check": "Overheats only in long jams; fine when moving (airflow cools air-cooled engines).",
-        "fix": "Switch off at long stops, keep moving when you can. Persistent overheating needs a check.",
-        "severity": "medium",
-        "seeMechanic": false
-      },
-      {
-        "title": "Coolant low (liquid-cooled bikes)",
-        "likelihood": "medium",
-        "check": "Temperature light/gauge high; coolant reservoir low.",
-        "fix": "Top up coolant when cold. Never open the cap on a hot engine. Find the leak if it keeps dropping.",
-        "severity": "high",
-        "seeMechanic": true
-      }
-    ]
-  },
-  {
-    "id": "vibration",
-    "title": "Excess vibration at speed",
-    "category": "Engine & Performance",
+      { "id": "low-old-oil", "likelihood": "high" },
+      { "id": "traffic-heat", "likelihood": "high" },
+      { "id": "coolant-low", "likelihood": "medium" },
+      { "id": "cooling-fan-fault", "likelihood": "medium" },
+      { "id": "low-idle-carb", "likelihood": "low" }
+    ] },
+
+  { "id": "vibration", "title": "Excess vibration at speed", "category": "Handling & Ride",
     "keywords": ["vibration", "shake", "wobble", "buzzing", "handlebar"],
     "causes": [
-      {
-        "title": "Wheel balancing / tyre issue",
-        "likelihood": "high",
-        "check": "Vibration grows with speed; may feel it through the bars or seat.",
-        "fix": "Get wheels balanced; inspect tyres for uneven wear or a bulge.",
-        "severity": "medium",
-        "seeMechanic": true
-      },
-      {
-        "title": "Loose fasteners / engine mounts",
-        "likelihood": "medium",
-        "check": "Buzzing from bars, mirrors, or footpegs; something feels loose.",
-        "fix": "Check and tighten handlebar, mirror, and engine-mount bolts to spec.",
-        "severity": "medium",
-        "seeMechanic": false
-      },
-      {
-        "title": "Worn chain/sprockets or bent rim",
-        "likelihood": "medium",
-        "check": "Vibration with a rhythmic clunk; rim looks out of true after a pothole.",
-        "fix": "Inspect chain/sprockets and wheel rim. A bent rim needs a mechanic.",
-        "severity": "medium",
-        "seeMechanic": true
-      }
-    ]
-  },
-  {
-    "id": "puncture",
-    "title": "Puncture / flat tyre (roadside)",
-    "category": "Tyres & Wheels",
+      { "id": "wheel-balance", "likelihood": "high" },
+      { "id": "loose-fasteners", "likelihood": "medium" },
+      { "id": "worn-chain-sprockets", "likelihood": "medium" },
+      { "id": "bent-rim", "likelihood": "low" }
+    ] },
+
+  { "id": "puncture", "title": "Puncture / flat tyre (roadside)", "category": "Tyres & Wheels",
     "keywords": ["puncture", "flat", "tyre", "tube", "deflate", "nail"],
     "causes": [
-      {
-        "title": "Tubeless tyre puncture",
-        "likelihood": "high",
-        "check": "Slow deflation; you can often see the nail/object still in the tread.",
-        "fix": "A tubeless plug kit + mini pump can get you going in minutes. Leave the object in until you can plug it. Ride gently to a shop.",
-        "severity": "medium",
-        "seeMechanic": false
-      },
-      {
-        "title": "Tube-type tyre puncture",
-        "likelihood": "high",
-        "check": "Rapid deflation; common on commuter bikes with tubes.",
-        "fix": "Needs the wheel off and tube patched/replaced - usually a puncture shop. Don't ride on a flat: it ruins the tyre and rim.",
-        "severity": "medium",
-        "seeMechanic": true
-      },
-      {
-        "title": "Valve leak or bead leak",
-        "likelihood": "low",
-        "check": "Tyre goes down over days with no visible object; bubbles at the valve when wet.",
-        "fix": "Replace the valve or reseat the bead at a shop.",
-        "severity": "low",
-        "seeMechanic": true
-      }
-    ]
-  },
-  {
-    "id": "battery-drains",
-    "title": "Battery keeps dying",
-    "category": "Starting & Electrical",
+      { "id": "tubeless-puncture", "likelihood": "high" },
+      { "id": "tube-puncture", "likelihood": "high" },
+      { "id": "valve-bead-leak", "likelihood": "low" }
+    ] },
+
+  { "id": "battery-drains", "title": "Battery keeps dying", "category": "Starting & Electrical",
     "keywords": ["battery", "drain", "flat", "charging", "dead overnight"],
     "causes": [
-      {
-        "title": "Old battery past its life",
-        "likelihood": "high",
-        "check": "Battery is 2-3+ years old (shorter in Indian heat); loses charge overnight.",
-        "fix": "Replace the battery. Load-test it at a shop if unsure.",
-        "severity": "low",
-        "seeMechanic": false
-      },
-      {
-        "title": "Charging system fault (regulator/rectifier or alternator)",
-        "likelihood": "medium",
-        "check": "New battery still drains; lights flicker or brighten with revs.",
-        "fix": "Get the charging voltage tested. A failed rectifier/regulator needs replacing.",
-        "severity": "medium",
-        "seeMechanic": true
-      },
-      {
-        "title": "Parasitic draw / accessory wiring",
-        "likelihood": "medium",
-        "check": "Started after fitting lights, horn, or a USB charger.",
-        "fix": "Have added accessories wired through a relay/fuse. Faulty wiring drains the battery when parked.",
-        "severity": "medium",
-        "seeMechanic": true
-      }
-    ]
-  },
-  {
-    "id": "smoke",
-    "title": "Smoke from the exhaust",
-    "category": "Engine & Performance",
+      { "id": "weak-battery", "likelihood": "high" },
+      { "id": "charging-fault", "likelihood": "medium" },
+      { "id": "parasitic-draw", "likelihood": "medium" }
+    ] },
+
+  { "id": "smoke", "title": "Smoke from the exhaust", "category": "Engine & Performance",
     "keywords": ["smoke", "exhaust", "white smoke", "blue smoke", "black smoke"],
     "causes": [
-      {
-        "title": "Blue smoke - burning oil",
-        "likelihood": "medium",
-        "check": "Bluish smoke, oil level dropping, engine may be high-mileage/worn.",
-        "fix": "Points to worn rings/valve seals. Get it inspected; avoid hard running until then.",
-        "severity": "medium",
-        "seeMechanic": true
-      },
-      {
-        "title": "Black smoke - too much fuel",
-        "likelihood": "medium",
-        "check": "Sooty black smoke, poor mileage, smell of fuel.",
-        "fix": "Rich mixture - clean the air filter and get the carb/injection tuned.",
-        "severity": "low",
-        "seeMechanic": true
-      },
-      {
-        "title": "White smoke - moisture or coolant",
-        "likelihood": "low",
-        "check": "Thin white vapour that clears when warm is usually harmless condensation. Thick, sweet-smelling white smoke on a liquid-cooled bike can mean coolant burning.",
-        "fix": "If it persists and coolant drops, see a mechanic promptly.",
-        "severity": "medium",
-        "seeMechanic": true
-      }
-    ]
-  },
-  {
-    "id": "lights-electrical",
-    "title": "Lights dim / flicker / electrical glitches",
-    "category": "Starting & Electrical",
-    "keywords": ["headlight", "dim", "flicker", "indicator", "horn", "electrical", "fuse"],
+      { "id": "worn-rings-seals", "likelihood": "medium" },
+      { "id": "rich-mixture", "likelihood": "medium" },
+      { "id": "coolant-low", "likelihood": "low" }
+    ] },
+
+  { "id": "lights-electrical", "title": "Lights dim / flicker / electrical glitches", "category": "Starting & Electrical",
+    "keywords": ["headlight", "dim", "flicker", "electrical", "fuse", "glitch"],
     "causes": [
-      {
-        "title": "Loose or corroded connections",
-        "likelihood": "high",
-        "check": "Flickering that changes when you wiggle a connector or over bumps.",
-        "fix": "Clean and tighten connectors and earth/ground points. Corrosion is common in monsoon.",
-        "severity": "low",
-        "seeMechanic": false
-      },
-      {
-        "title": "Weak battery or charging fault",
-        "likelihood": "medium",
-        "check": "Lights dim at idle and brighten with revs.",
-        "fix": "Test the battery and charging voltage; replace battery or rectifier/regulator as needed.",
-        "severity": "medium",
-        "seeMechanic": true
-      },
-      {
-        "title": "Blown fuse / failing bulb or relay",
-        "likelihood": "medium",
-        "check": "One circuit dead (e.g., indicators) while others work.",
-        "fix": "Check and replace the relevant fuse, bulb, or relay. Carry spare fuses.",
-        "severity": "low",
-        "seeMechanic": false
-      }
-    ]
-  },
-  {
-    "id": "pickup-loss",
-    "title": "Poor pickup / lack of power",
-    "category": "Engine & Performance",
-    "keywords": ["pickup", "power", "slow", "sluggish", "acceleration", "jerky"],
+      { "id": "loose-wiring", "likelihood": "high" },
+      { "id": "charging-fault", "likelihood": "medium" },
+      { "id": "blown-fuse-relay", "likelihood": "medium" },
+      { "id": "weak-battery", "likelihood": "low" }
+    ] },
+
+  { "id": "pickup-loss", "title": "Poor pickup / lack of power", "category": "Engine & Performance",
+    "keywords": ["pickup", "power", "slow", "sluggish", "acceleration"],
     "causes": [
-      {
-        "title": "Clogged air filter or dirty fuel system",
-        "likelihood": "high",
-        "check": "Gradual loss of pickup, poor mileage, hesitation on throttle.",
-        "fix": "Clean/replace the air filter; get the carb/injector and fuel filter cleaned at service.",
-        "severity": "low",
-        "seeMechanic": false
-      },
-      {
-        "title": "Fouled spark plug / overdue service",
-        "likelihood": "high",
-        "check": "Hesitation, misfire feel, hard starting.",
-        "fix": "Clean/replace the plug and complete the due service.",
-        "severity": "low",
-        "seeMechanic": false
-      },
-      {
-        "title": "Brakes dragging or chain too tight",
-        "likelihood": "medium",
-        "check": "Bike feels held back; wheel won't spin freely; brakes hot.",
-        "fix": "Free the dragging brake and set correct chain slack.",
-        "severity": "medium",
-        "seeMechanic": false
-      }
-    ]
-  },
-  {
-    "id": "wont-idle-cold",
-    "title": "Hard to start when cold",
-    "category": "Starting & Electrical",
+      { "id": "dirty-air-filter", "likelihood": "high" },
+      { "id": "fouled-plug", "likelihood": "high" },
+      { "id": "clogged-fuel-system", "likelihood": "medium" },
+      { "id": "dragging-brake", "likelihood": "medium" },
+      { "id": "fi-sensor-fault", "likelihood": "low" }
+    ] },
+
+  { "id": "wont-idle-cold", "title": "Hard to start when cold", "category": "Starting & Electrical",
     "keywords": ["cold start", "morning", "hard start", "choke"],
     "causes": [
-      {
-        "title": "Not using the choke",
-        "likelihood": "high",
-        "check": "Only hard in the morning / when cold.",
-        "fix": "Use the choke (or fast-idle) for cold starts; turn it off as the engine warms.",
-        "severity": "low",
-        "seeMechanic": false
-      },
-      {
-        "title": "Weak battery (slow cranking when cold)",
-        "likelihood": "medium",
-        "check": "Cranks slowly in the morning; fine later in the day.",
-        "fix": "Charge or replace an aging battery; use the kick-start meanwhile.",
-        "severity": "low",
-        "seeMechanic": false
-      },
-      {
-        "title": "Worn plug or weak spark",
-        "likelihood": "medium",
-        "check": "Takes many cranks to catch when cold.",
-        "fix": "Clean/replace the spark plug; get ignition checked if it persists.",
-        "severity": "low",
-        "seeMechanic": false
-      }
-    ]
-  }
+      { "id": "choke-coldstart", "likelihood": "high" },
+      { "id": "weak-battery", "likelihood": "medium" },
+      { "id": "fouled-plug", "likelihood": "medium" }
+    ] },
+
+  { "id": "fi-light-on", "title": "FI / engine warning light on", "category": "Electronics & Sensors",
+    "keywords": ["fi light", "engine light", "check engine", "mil", "warning light", "error code", "fuel injection"],
+    "causes": [
+      { "id": "fi-sensor-fault", "likelihood": "high" },
+      { "id": "loose-wiring", "likelihood": "medium" },
+      { "id": "overdue-service", "likelihood": "low" }
+    ] },
+
+  { "id": "horn-not-working", "title": "Horn not working", "category": "Electronics & Sensors",
+    "keywords": ["horn", "beep", "silent", "no sound"],
+    "causes": [
+      { "id": "horn-fault", "likelihood": "high" },
+      { "id": "blown-fuse-relay", "likelihood": "medium" },
+      { "id": "switch-fault", "likelihood": "medium" },
+      { "id": "loose-wiring", "likelihood": "medium" }
+    ] },
+
+  { "id": "indicators-not-working", "title": "Indicators / turn signals faulty", "category": "Electronics & Sensors",
+    "keywords": ["indicator", "turn signal", "blinker", "flasher", "not blinking", "led"],
+    "causes": [
+      { "id": "indicator-flasher", "likelihood": "high" },
+      { "id": "blown-fuse-relay", "likelihood": "medium" },
+      { "id": "loose-wiring", "likelihood": "medium" },
+      { "id": "weak-battery", "likelihood": "low" }
+    ] },
+
+  { "id": "speedo-not-working", "title": "Speedometer / odometer not working", "category": "Electronics & Sensors",
+    "keywords": ["speedometer", "speedo", "odometer", "console", "cluster", "sensor"],
+    "causes": [
+      { "id": "speedo-sensor", "likelihood": "high" },
+      { "id": "loose-wiring", "likelihood": "medium" },
+      { "id": "blown-fuse-relay", "likelihood": "low" }
+    ] },
+
+  { "id": "self-start-weak", "title": "Self-start weak / clicks / cranks slowly", "category": "Starting & Electrical",
+    "keywords": ["self start", "slow crank", "click", "weak starter", "button"],
+    "causes": [
+      { "id": "weak-battery", "likelihood": "high" },
+      { "id": "charging-fault", "likelihood": "medium" },
+      { "id": "starter-fault", "likelihood": "medium" },
+      { "id": "loose-wiring", "likelihood": "low" }
+    ] },
+
+  { "id": "misfire-jerky", "title": "Misfires / jerks at steady throttle", "category": "Engine & Performance",
+    "keywords": ["misfire", "jerk", "surge", "hesitate", "splutter", "cut out"],
+    "causes": [
+      { "id": "fouled-plug", "likelihood": "high" },
+      { "id": "ignition-coil-cdi", "likelihood": "medium" },
+      { "id": "clogged-fuel-system", "likelihood": "medium" },
+      { "id": "fi-sensor-fault", "likelihood": "medium" },
+      { "id": "dirty-air-filter", "likelihood": "low" }
+    ] },
+
+  { "id": "pulls-to-side", "title": "Bike pulls to one side / unstable", "category": "Handling & Ride",
+    "keywords": ["pulls", "wander", "unstable", "alignment", "steering", "drift"],
+    "causes": [
+      { "id": "tyre-pressure", "likelihood": "high" },
+      { "id": "wheel-balance", "likelihood": "medium" },
+      { "id": "steering-bearings", "likelihood": "medium" },
+      { "id": "bent-rim", "likelihood": "low" }
+    ] },
+
+  { "id": "engine-knocking", "title": "Engine knocking / pinging sound", "category": "Engine & Performance",
+    "keywords": ["knock", "ping", "pinking", "detonation", "tapping", "rattle"],
+    "causes": [
+      { "id": "engine-knock-fuel", "likelihood": "high" },
+      { "id": "valve-tappet", "likelihood": "medium" },
+      { "id": "low-old-oil", "likelihood": "medium" },
+      { "id": "overdue-service", "likelihood": "low" }
+    ] },
+
+  { "id": "starts-hard-hot", "title": "Hard to start when hot", "category": "Starting & Electrical",
+    "keywords": ["hot start", "restart", "after stop", "heat soak"],
+    "causes": [
+      { "id": "vapour-lock-hot", "likelihood": "high" },
+      { "id": "fouled-plug", "likelihood": "medium" },
+      { "id": "low-idle-carb", "likelihood": "medium" },
+      { "id": "fi-sensor-fault", "likelihood": "low" }
+    ] },
+
+  { "id": "fuel-smell-leak", "title": "Petrol smell / fuel leak", "category": "Fuel & Mileage",
+    "keywords": ["petrol smell", "fuel leak", "leaking", "smell", "overflow", "drip"],
+    "causes": [
+      { "id": "fuel-leak", "likelihood": "high" },
+      { "id": "rich-mixture", "likelihood": "medium" },
+      { "id": "clogged-fuel-system", "likelihood": "low" }
+    ] }
 ]

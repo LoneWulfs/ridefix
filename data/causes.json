@@ -1,0 +1,247 @@
+[
+  { "id": "weak-battery", "title": "Weak or dead battery", "part": "Battery & charging",
+    "check": "Self-start only clicks or cranks slowly, horn and indicators are weak, headlight dims while cranking.",
+    "fix": "Try the kick-start. Charge the battery and clean/tighten the terminals. In India's heat batteries often last only 2-3 years, so an old one likely needs replacing.",
+    "severity": "low", "seeMechanic": false, "video": "battery check charge and replace" },
+
+  { "id": "kill-switch-sidestand", "title": "Kill switch OFF / side-stand down", "part": "Controls & safety cut-off",
+    "check": "Check the red kill switch (must be on RUN) and that the side-stand is fully up. Many bikes won't start in gear with the stand down.",
+    "fix": "Set the kill switch to RUN, raise the side-stand, pull the clutch and select neutral. Free, instant fix if this was it.",
+    "severity": "low", "seeMechanic": false, "video": "kill switch side stand sensor start problem" },
+
+  { "id": "no-fuel", "title": "No fuel reaching the engine", "part": "Fuel supply",
+    "check": "Check the fuel gauge. On carburetted bikes check the petcock is ON or RES. Smell for flooding after many start attempts.",
+    "fix": "Add fuel or switch to reserve. If flooded, hold the throttle fully open while cranking for a few seconds, then retry.",
+    "severity": "low", "seeMechanic": false, "video": "petcock fuel flow reserve not getting fuel" },
+
+  { "id": "fouled-plug", "title": "Fouled or faulty spark plug", "part": "Spark plug & ignition",
+    "check": "Engine cranks but never fires, or runs rough and misfires. A wet, black or heavily deposited plug points here.",
+    "fix": "Remove, clean and re-gap the plug, or swap a spare (cheap to carry). If it keeps fouling, get the mixture checked.",
+    "severity": "low", "seeMechanic": false, "video": "spark plug clean check gap replace" },
+
+  { "id": "starter-fault", "title": "Starter motor or relay fault", "part": "Starter system",
+    "check": "Battery is good but pressing start does nothing (no click), or the starter spins without turning the engine.",
+    "fix": "Check the starter relay/solenoid and connections. Usually needs a mechanic.",
+    "severity": "medium", "seeMechanic": true, "video": "starter motor relay solenoid not working" },
+
+  { "id": "choke-coldstart", "title": "Choke / cold-start mixture", "part": "Cold-start system",
+    "check": "Hard to start or stalls mainly when cold, fine once warm.",
+    "fix": "Use the choke (or fast-idle) for cold starts and turn it off as it warms. If always needed, the idle/mixture needs adjusting.",
+    "severity": "low", "seeMechanic": false, "video": "choke cold start adjustment" },
+
+  { "id": "low-idle-carb", "title": "Idle too low / dirty carb or throttle body", "part": "Idle & carburettor/throttle body",
+    "check": "Idle RPM drops and the engine dies when you release the throttle, especially in traffic.",
+    "fix": "Raise the idle slightly with the idle screw. If it keeps dying, the carb/throttle body likely needs cleaning.",
+    "severity": "low", "seeMechanic": false, "video": "idle adjustment carburettor throttle body cleaning" },
+
+  { "id": "dirty-air-filter", "title": "Dirty or clogged air filter", "part": "Air filter",
+    "check": "Gradual loss of power and mileage; filter looks grey/black and clogged.",
+    "fix": "Clean (foam type) or replace the air filter. One of the cheapest, biggest wins for mileage and pickup.",
+    "severity": "low", "seeMechanic": false, "video": "air filter clean replace" },
+
+  { "id": "clogged-fuel-system", "title": "Clogged fuel system (injector/carb/filter)", "part": "Fuel system",
+    "check": "Hesitation and power loss at higher throttle; fuel seems to starve.",
+    "fix": "Get the carb/injector and fuel filter cleaned at service. A fuel-system cleaner additive can help mildly.",
+    "severity": "low", "seeMechanic": true, "video": "fuel injector carburettor cleaning" },
+
+  { "id": "overdue-service", "title": "Overdue service / general tune", "part": "Service & tune",
+    "check": "Several small issues together: rough running, poor mileage, hard starting, no recent service.",
+    "fix": "Do the due service: oil, filters, plug, chain, carb/injector clean, and a general check-up.",
+    "severity": "low", "seeMechanic": false, "video": "general service tune up" },
+
+  { "id": "ignition-coil-cdi", "title": "Ignition coil / CDI-ECU fault", "part": "Ignition electronics",
+    "check": "Intermittent cut-outs or no spark despite a good plug; sometimes worse when hot.",
+    "fix": "Have the coil, plug cap, and CDI/ECU and their wiring tested. A mechanic job.",
+    "severity": "medium", "seeMechanic": true, "video": "ignition coil CDI no spark test" },
+
+  { "id": "fi-sensor-fault", "title": "Fuel-injection sensor / FI fault", "part": "Fuel injection & sensors",
+    "check": "FI / engine warning light (MIL) is on or blinking; stalling, poor running, or limp mode on an FI bike.",
+    "fix": "Note the warning-light blink pattern and read the error code (see the Error codes page). Clean sensors/connectors; a persistent code needs a mechanic with a scanner.",
+    "severity": "medium", "seeMechanic": true, "video": "FI warning light error code reset fuel injection",
+    "code": "FI/EFI bikes flash a code on the MIL (engine) light. The blink pattern is brand-specific - e.g. long + short blinks map to a fault number. Common areas: O2/oxygen sensor, TPS (throttle position), IAT/MAP (air/intake), crank/CKP sensor, injector or fuel pump circuit. Read the pattern, then look it up for your exact model." },
+
+  { "id": "valve-tappet", "title": "Valve clearance / tappet noise", "part": "Valvetrain",
+    "check": "Light rhythmic tapping from the head that rises with revs; often due for a tappet adjustment.",
+    "fix": "Get the valve/tappet clearances set to spec at service. Ignoring it hurts performance and the valves.",
+    "severity": "medium", "seeMechanic": true, "video": "tappet valve clearance adjustment noise" },
+
+  { "id": "low-old-oil", "title": "Low or old engine oil", "part": "Engine oil",
+    "check": "Oil low on the dipstick/window or long overdue; engine feels hot and noisy.",
+    "fix": "Top up or change the oil immediately. Running low can seize the engine.",
+    "severity": "high", "seeMechanic": false, "video": "engine oil check change" },
+
+  { "id": "wrong-oil-grade", "title": "Wrong or worn-out engine oil", "part": "Engine oil grade",
+    "check": "Hard shifting and false neutrals, often with overdue oil. Wet clutches share the engine oil.",
+    "fix": "Change to the manufacturer-spec grade at the right interval. Wrong-grade oil causes shifting and clutch problems.",
+    "severity": "low", "seeMechanic": false, "video": "correct engine oil grade clutch shifting" },
+
+  { "id": "coolant-low", "title": "Coolant low / cooling fault (liquid-cooled)", "part": "Coolant & radiator",
+    "check": "Temperature light/gauge high; coolant reservoir low. Thick white sweet-smelling exhaust smoke can mean coolant burning.",
+    "fix": "Top up coolant only when cold - never open the cap hot. If it keeps dropping, find the leak. See a mechanic.",
+    "severity": "high", "seeMechanic": true, "video": "coolant top up radiator overheating liquid cooled" },
+
+  { "id": "cooling-fan-fault", "title": "Radiator fan not running", "part": "Cooling fan",
+    "check": "Liquid-cooled bike overheats in traffic and the radiator fan never kicks in.",
+    "fix": "Check the fan fuse, relay, and fan motor/sensor. A mechanic job if the fan is dead.",
+    "severity": "medium", "seeMechanic": true, "video": "radiator cooling fan not working relay" },
+
+  { "id": "traffic-heat", "title": "Heavy stop-go traffic / long idling", "part": "Riding conditions",
+    "check": "Overheats or feels weak only in long jams; fine when moving (airflow cools air-cooled engines).",
+    "fix": "Switch off at long stops and keep moving when you can. Persistent overheating still needs a check.",
+    "severity": "medium", "seeMechanic": false, "video": "air cooled engine overheating in traffic tips" },
+
+  { "id": "worn-rings-seals", "title": "Worn piston rings / valve seals", "part": "Engine internals",
+    "check": "Bluish exhaust smoke, oil level dropping, usually a high-mileage engine.",
+    "fix": "Points to engine wear. Get it inspected; avoid hard running until then. A top-end job is a mechanic task.",
+    "severity": "medium", "seeMechanic": true, "video": "blue smoke burning oil piston rings valve seals" },
+
+  { "id": "rich-mixture", "title": "Too-rich fuel mixture", "part": "Fuel mixture",
+    "check": "Sooty black exhaust smoke, poor mileage, strong fuel smell.",
+    "fix": "Clean the air filter and get the carb/injection tuned. A choke left on also causes this.",
+    "severity": "low", "seeMechanic": true, "video": "black smoke rich mixture tuning" },
+
+  { "id": "clutch-play", "title": "Clutch cable play wrong", "part": "Clutch adjustment",
+    "check": "Too much free play = incomplete engagement; too little = slipping/dragging.",
+    "fix": "Set lever free play (about 10-15 mm at the lever) and lubricate the cable.",
+    "severity": "low", "seeMechanic": false, "video": "clutch cable free play adjustment" },
+
+  { "id": "worn-clutch-plates", "title": "Worn clutch plates", "part": "Clutch",
+    "check": "Revs rise but speed doesn't (slipping), especially uphill or in a high gear.",
+    "fix": "Clutch plates need replacing - a mechanic job.",
+    "severity": "medium", "seeMechanic": true, "video": "clutch plates slipping replacement" },
+
+  { "id": "dry-chain", "title": "Dry or dirty chain", "part": "Drive chain",
+    "check": "Chain looks dry, rusty or caked with grime; squeaks or rattles.",
+    "fix": "Clean and lube the chain every ~500 km (more in monsoon). Never ride a dry chain.",
+    "severity": "low", "seeMechanic": false, "video": "chain clean lube maintenance" },
+
+  { "id": "chain-slack", "title": "Chain slack wrong", "part": "Chain tension",
+    "check": "Jerky power delivery; chain slaps the swingarm or has almost no play.",
+    "fix": "Adjust to spec slack (commonly 20-30 mm; check your manual). Too tight wears sprockets and kills mileage.",
+    "severity": "medium", "seeMechanic": false, "video": "chain slack adjustment tension" },
+
+  { "id": "worn-chain-sprockets", "title": "Worn chain and sprockets", "part": "Chain & sprockets",
+    "check": "Chain can be pulled away from the rear sprocket; teeth look hooked/sharp.",
+    "fix": "Replace the chain and sprockets as a set. Don't fit a new chain to worn sprockets.",
+    "severity": "medium", "seeMechanic": true, "video": "chain sprocket worn replacement set" },
+
+  { "id": "worn-pads-shoes", "title": "Worn brake pads or shoes", "part": "Brake friction",
+    "check": "Poor bite, metallic squeal, lever/pedal travels far before biting.",
+    "fix": "Replace pads/shoes. Brakes are safety-critical - don't delay.",
+    "severity": "high", "seeMechanic": true, "video": "brake pads shoes replacement" },
+
+  { "id": "brake-freeplay", "title": "Drum brake free-play off", "part": "Brake adjustment",
+    "check": "Lever or pedal has too much travel before anything happens (drum brakes).",
+    "fix": "Adjust the drum brake free-play to spec. If it won't hold, get it inspected.",
+    "severity": "medium", "seeMechanic": false, "video": "drum brake adjustment free play" },
+
+  { "id": "brake-fluid-air", "title": "Air in line / low fluid (disc)", "part": "Brake hydraulics",
+    "check": "Spongy lever that firms up if pumped; fluid low or dark.",
+    "fix": "A disc brake that feels spongy needs bleeding/fluid service. Don't ride hard until fixed.",
+    "severity": "high", "seeMechanic": true, "video": "brake bleeding spongy lever disc" },
+
+  { "id": "dragging-brake", "title": "Brake dragging", "part": "Brakes",
+    "check": "Bike feels held back; wheel won't spin freely; brake disc/drum hot after a ride.",
+    "fix": "Free up the sticking caliper/cam and set correct free-play. Hurts mileage and pickup.",
+    "severity": "medium", "seeMechanic": false, "video": "brake dragging sticking caliper fix" },
+
+  { "id": "tyre-pressure", "title": "Wrong tyre pressure", "part": "Tyres",
+    "check": "Tyres look low or over-hard; pulls to one side; poor mileage or odd handling.",
+    "fix": "Set pressures to the sticker/manual spec, checked cold, weekly. Uneven left/right pressure makes a bike pull.",
+    "severity": "low", "seeMechanic": false, "video": "correct tyre pressure setting" },
+
+  { "id": "tubeless-puncture", "title": "Tubeless tyre puncture", "part": "Tyres (tubeless)",
+    "check": "Slow deflation; you can often see the nail/object still in the tread.",
+    "fix": "A tubeless plug kit + mini pump gets you going in minutes. Leave the object in until you can plug it, then ride gently to a shop.",
+    "severity": "medium", "seeMechanic": false, "video": "tubeless tyre puncture plug repair roadside" },
+
+  { "id": "tube-puncture", "title": "Tube-type tyre puncture", "part": "Tyres (tube)",
+    "check": "Rapid deflation; common on commuter bikes with tubes.",
+    "fix": "Needs the wheel off and the tube patched/replaced - usually a puncture shop. Don't ride on a flat: it ruins the tyre and rim.",
+    "severity": "medium", "seeMechanic": true, "video": "tube tyre puncture repair" },
+
+  { "id": "valve-bead-leak", "title": "Valve or bead leak", "part": "Tyres",
+    "check": "Tyre goes down over days with no visible object; bubbles at the valve when soapy water is applied.",
+    "fix": "Replace the valve or reseat the bead at a shop.",
+    "severity": "low", "seeMechanic": true, "video": "tyre valve bead slow leak fix" },
+
+  { "id": "wheel-balance", "title": "Wheel balance / uneven tyre wear", "part": "Wheels & tyres",
+    "check": "Vibration grows with speed, felt through bars or seat; tyre may show flat spots or cupping.",
+    "fix": "Get the wheels balanced and inspect tyres for uneven wear or a bulge.",
+    "severity": "medium", "seeMechanic": true, "video": "wheel balancing vibration tyre wear" },
+
+  { "id": "loose-fasteners", "title": "Loose fasteners / engine mounts", "part": "Fasteners & mounts",
+    "check": "Buzzing from bars, mirrors or footpegs; something feels loose.",
+    "fix": "Check and tighten handlebar, mirror, footpeg and engine-mount bolts to spec.",
+    "severity": "medium", "seeMechanic": false, "video": "loose engine mount bolts vibration" },
+
+  { "id": "bent-rim", "title": "Bent rim / buckled wheel", "part": "Wheel rim",
+    "check": "Rhythmic wobble or clunk; rim looks out of true, often after a pothole.",
+    "fix": "A bent rim needs truing or replacement by a mechanic.",
+    "severity": "medium", "seeMechanic": true, "video": "bent rim wheel wobble fix" },
+
+  { "id": "steering-bearings", "title": "Steering head bearings / alignment", "part": "Steering & frame",
+    "check": "Bike pulls, wanders, or the bars feel notchy; may follow road ruts.",
+    "fix": "Get the steering head bearings and wheel alignment checked. A mechanic job.",
+    "severity": "medium", "seeMechanic": true, "video": "steering head bearing pull wander fix" },
+
+  { "id": "loose-wiring", "title": "Loose or corroded wiring", "part": "Wiring & connectors",
+    "check": "Flickering or dead items that change when you wiggle a connector or ride over bumps.",
+    "fix": "Clean and tighten connectors and earth/ground points. Corrosion is common in monsoon.",
+    "severity": "low", "seeMechanic": false, "video": "wiring connector corrosion earth ground clean" },
+
+  { "id": "charging-fault", "title": "Charging fault (rectifier/regulator or alternator)", "part": "Charging system",
+    "check": "Battery drains even when new; lights flicker or brighten with revs.",
+    "fix": "Get the charging voltage tested (should be ~13.5-14.5 V at revs). A failed rectifier/regulator or stator needs replacing.",
+    "severity": "medium", "seeMechanic": true, "video": "charging system rectifier regulator stator test" },
+
+  { "id": "blown-fuse-relay", "title": "Blown fuse / failing relay or bulb", "part": "Fuses, relays & bulbs",
+    "check": "One circuit dead (indicators, horn, etc.) while others work.",
+    "fix": "Check and replace the relevant fuse, bulb or relay. Carry spare fuses. A fuse that blows again means a short - get it traced.",
+    "severity": "low", "seeMechanic": false, "video": "blown fuse relay bulb replace find" },
+
+  { "id": "parasitic-draw", "title": "Accessory draining the battery", "part": "Accessory wiring",
+    "check": "Battery goes flat when parked, often started after fitting lights, a horn or a USB charger.",
+    "fix": "Have added accessories wired through a relay and fuse. Faulty accessory wiring drains the battery overnight.",
+    "severity": "medium", "seeMechanic": true, "video": "parasitic battery drain accessory wiring fix" },
+
+  { "id": "horn-fault", "title": "Horn unit faulty / out of adjustment", "part": "Horn",
+    "check": "Horn is silent or weak even with the button pressed and fuse OK.",
+    "fix": "Check the horn's connections and earth; many horns have an adjustment screw. Replace a dead horn - it is cheap.",
+    "severity": "low", "seeMechanic": false, "video": "horn not working adjust replace" },
+
+  { "id": "indicator-flasher", "title": "Flasher relay / indicator fault", "part": "Indicators",
+    "check": "Indicators don't blink, stay solid, or blink very fast.",
+    "fix": "A fast or dead blink usually means a failed bulb or flasher relay (especially after fitting LED indicators - needs an LED flasher). Replace the relevant part.",
+    "severity": "low", "seeMechanic": false, "video": "indicator flasher relay not blinking LED fix" },
+
+  { "id": "speedo-sensor", "title": "Speedometer / sensor fault", "part": "Instruments",
+    "check": "Speedo (and often odometer) reads zero or jumps around.",
+    "fix": "On cable speedos, check/replace the drive cable. On digital, check the speed sensor and its connector. Replace a dead cluster if needed.",
+    "severity": "low", "seeMechanic": true, "video": "speedometer not working sensor cable fix" },
+
+  { "id": "switch-fault", "title": "Handlebar switch fault", "part": "Switchgear",
+    "check": "A button (horn, start, indicators) works intermittently or not at all; others on the same switch are fine.",
+    "fix": "Open and clean the switch contacts with electrical cleaner. Replace a worn switch assembly.",
+    "severity": "low", "seeMechanic": false, "video": "handlebar switch contact clean repair" },
+
+  { "id": "aggressive-riding", "title": "Riding style / stop-go traffic", "part": "Riding habits",
+    "check": "Lots of hard acceleration, high revs, and heavy stop-go traffic.",
+    "fix": "Smooth, steady throttle and anticipating stops improves mileage noticeably.",
+    "severity": "low", "seeMechanic": false, "video": "riding tips improve mileage smooth throttle" },
+
+  { "id": "fuel-leak", "title": "Fuel leak", "part": "Fuel system (safety)",
+    "check": "Strong petrol smell; wet patch or drip near the tank, tap, fuel line or carb. A serious fire risk.",
+    "fix": "Stop riding. Find the leak - loose line, cracked pipe, carb overflow or a bad tap seal - and fix before riding. See a mechanic if unsure.",
+    "severity": "high", "seeMechanic": true, "video": "petrol fuel leak smell find fix" },
+
+  { "id": "engine-knock-fuel", "title": "Knocking / pinging (fuel or timing)", "part": "Combustion",
+    "check": "Metallic knocking or pinging under load or acceleration, worse with poor-quality fuel.",
+    "fix": "Try fresh, correct-octane fuel first. Persistent knock can mean carbon build-up or ignition timing - get it checked before damage occurs.",
+    "severity": "medium", "seeMechanic": true, "video": "engine knocking pinging detonation fix" },
+
+  { "id": "vapour-lock-hot", "title": "Hard to start when hot", "part": "Hot-start / fuel",
+    "check": "Starts fine cold but cranks a long time to catch when hot, e.g. after a short stop.",
+    "fix": "Try a small throttle opening (no choke) when hot. Persistent hot-start trouble can be a weak spark, hot fuel, or (on FI) a sensor - get it checked.",
+    "severity": "low", "seeMechanic": false, "video": "hard to start when hot engine fix" }
+]
