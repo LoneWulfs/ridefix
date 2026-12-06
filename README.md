@@ -21,9 +21,13 @@ figure out *what's likely wrong* and *what you can safely check or fix yourself*
   guides** buttons that open a live YouTube / web search pre-filled with your bike
   and the exact problem — so the results are always current, never dead links.
 - **Electronics & error codes.** Covers the electrical/sensor side too — FI
-  warning light, horn, indicators, speedo, charging — plus a **FI / engine
-  error-code** reference explaining the MIL blink codes and what each fault area
-  means.
+  warning light, horn, indicators, speedo, charging — plus a **brand-by-brand
+  error-code reference**: real, sourced FI code tables for **Honda** (PGM-FI
+  blink codes), **Yamaha** (dash fault codes) and **Suzuki** (C-codes / dealer
+  mode), honest "scanner-read, no public blink table" notes for the brands that
+  don't publish one (Bajaj, TVS, Hero, Royal Enfield, KTM, Jawa), and
+  display/BMS guidance for EVs. Codes vary by model/year, so each table says so
+  and links its sources.
 - **Petrol & electric.** 45+ common India models — commuters, sportbikes,
   cruisers and scooters (Splendor, Activa, Shine, Pulsar, Classic 350, Apache,
   FZ, R15, Duke, Dominar, Himalayan…) **plus EV scooters** (Ola S1, Ather 450,
@@ -67,6 +71,10 @@ The bike models and troubleshooting content live in three editable JSON files:
   fix, severity, see-mechanic, video search seed, error-code note). Because
   symptoms *reference* causes by id, one cause (e.g. a weak battery) can be shared
   across many symptoms — which is exactly what powers the multi-symptom ranking.
+- [`data/codes.json`](data/codes.json) — per-brand FI error-code tables (with
+  sources) plus notes for brands with no public table. Verified against service
+  manuals / reference lists; still a guide, not a substitute for your model's
+  manual.
 
 This is a **curated** knowledge base for the most common bikes, built to be
 accurate and genuinely useful — not a scraped list of every bike ever. It's easy

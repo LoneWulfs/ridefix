@@ -1,5 +1,5 @@
 // RideFix service worker - caches the app shell + data so it works offline.
-const CACHE = "ridefix-v3";
+const CACHE = "ridefix-v4";
 const ASSETS = [
   "./",
   "index.html",
@@ -10,6 +10,7 @@ const ASSETS = [
   "data/bikes.json",
   "data/symptoms.json",
   "data/causes.json",
+  "data/codes.json",
 ];
 
 self.addEventListener("install", (event) => {

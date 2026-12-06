@@ -1,11 +1,12 @@
 "use strict";
 
 const state = {
-  bikes: [], symptoms: [], causes: [],
+  bikes: [], symptoms: [], causes: [], codes: null,
   byId: {}, bikeById: {}, causeById: {},
   selectedBike: null,
   dx: new Set(),            // selected symptom ids for multi-symptom diagnosis
   feedback: {},             // causeId -> "up" | "down"
+  codesBrand: null,         // brand chosen on the Codes page
 };
 const app = document.getElementById("app");
 
@@ -16,14 +17,16 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => (
 ));
 
 async function loadData() {
-  const [bikes, symptoms, causes] = await Promise.all([
+  const [bikes, symptoms, causes, codes] = await Promise.all([
     fetch("data/bikes.json").then((r) => r.json()),
     fetch("data/symptoms.json").then((r) => r.json()),
     fetch("data/causes.json").then((r) => r.json()),
+    fetch("data/codes.json").then((r) => r.json()),
   ]);
   state.bikes = bikes;
   state.symptoms = symptoms;
   state.causes = causes;
+  state.codes = codes;
   symptoms.forEach((s) => { state.byId[s.id] = s; });
   bikes.forEach((b) => { state.bikeById[b.id] = b; });
   causes.forEach((c) => { state.causeById[c.id] = c; });
@@ -318,16 +321,63 @@ function codesView() {
   const codeSearch = "https://www.google.com/search?q=" + encodeURIComponent((subject + (isEv ? " error code meaning" : " FI error code list meaning")).trim());
   const ytSearch = "https://www.youtube.com/results?search_query=" + encodeURIComponent((subject + (isEv ? " error code fix" : " FI light read error code")).trim());
 
+  const C = state.codes || { tables: {}, notes: {}, caveat: "" };
+  const bikeBrand = (() => {
+    const b = state.selectedBike ? state.bikeById[state.selectedBike] : null;
+    return b && b.id !== "generic" && b.powertrain !== "ev" ? b.brand : null;
+  })();
+  const brand = state.codesBrand || bikeBrand;
+  const brandOrder = ["Honda", "Yamaha", "Suzuki", "Bajaj", "TVS", "Hero", "Royal Enfield", "KTM", "Jawa"];
+  const chips = brandOrder
+    .map((bn) => `<button class="cbrand ${bn === brand ? "on" : ""}" data-brand="${esc(bn)}" type="button">${esc(bn)}</button>`)
+    .join("");
+
+  let brandPanel;
+  if (!brand) {
+    brandPanel = `<div class="panel">
+      <strong>Your brand's fault-code table</strong>
+      <div class="chips cbrands">${chips}</div>
+      <p class="muted">Pick your brand to see its code table${bikeBrand ? "" : ", or choose your bike above"}. Honda, Yamaha and Suzuki publish readable code lists; other brands store a code only a scanner can read.</p>
+    </div>`;
+  } else {
+    const t = C.tables[brand];
+    const n = C.notes[brand];
+    let inner;
+    if (t) {
+      const rows = t.codes
+        .map((x) => `<tr><td class="cc">${esc(x.c)}</td><td>${esc(x.area)}</td><td class="cm">${esc(x.meaning)}</td></tr>`)
+        .join("");
+      const src = (t.sources || [])
+        .map((s) => `<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>`).join(" &middot; ");
+      inner = `<strong>${esc(t.label)}</strong>
+        <p class="muted">${esc(t.read)}</p>
+        <div class="tablewrap"><table class="codes"><thead><tr><th>Code</th><th>Area</th><th>What it usually means</th></tr></thead><tbody>${rows}</tbody></table></div>
+        <p class="muted small">${esc(C.caveat)}</p>
+        ${src ? `<p class="muted small">Sources: ${src}</p>` : ""}`;
+    } else if (n) {
+      inner = `<strong>${esc(brand)}</strong><p>${esc(n)}</p>`;
+    } else {
+      inner = `<strong>${esc(brand)}</strong><p class="muted">No code table yet for this brand.</p>`;
+    }
+    const fromBike = bikeBrand && brand === bikeBrand && !state.codesBrand;
+    brandPanel = `<div class="panel">
+      <div class="chips cbrands">${chips}</div>
+      ${fromBike ? `<p class="muted small">Showing ${esc(brand)} (from your selected bike) - tap another brand to compare.</p>` : ""}
+      <div class="brandbody">${inner}</div>
+    </div>`;
+  }
+
   const iceBody = `
     <div class="panel note">
       <strong>The FI / engine (MIL) light</strong>
       <p>On an FI bike, the engine-shaped or "FI" light signals a fault the ECU has detected. A steady light during a ride, or the bike dropping into a weak "limp" mode, means read the code soon. A quick flash at ignition-on that then goes out is just the normal self-check.</p>
     </div>
     <div class="panel">
-      <strong>How to read the blink code</strong>
-      <p>Most Indian FI bikes flash the fault number on the MIL light as a pattern of <em>long</em> and <em>short</em> blinks (long = tens, short = units). The exact way to enter the read mode and the code meanings are <strong>brand- and model-specific</strong>, so match the pattern to your model's list.</p>
+      <strong>How to read the code</strong>
+      <p>Most FI bikes flash the fault number on the MIL light as <em>long</em> and <em>short</em> blinks (long = tens, short = units), or show it on the dash in a diagnostic mode. The exact method and meanings are <strong>brand- and model-specific</strong> - see your brand's table below.</p>
       <p class="muted">Many showrooms and some phone apps can read codes directly. A workshop scanner is the surest way.</p>
     </div>
+    ${brandPanel}
     <div class="panel">
       <strong>Common fault areas (what a code usually points to)</strong>
       <ul class="codelist">
@@ -383,6 +433,9 @@ function codesView() {
   `;
 
   document.getElementById("bikesel").addEventListener("change", (e) => setBike(e.target.value));
+  app.querySelectorAll(".cbrand").forEach((btn) =>
+    btn.addEventListener("click", () => { state.codesBrand = btn.getAttribute("data-brand"); codesView(); })
+  );
   window.scrollTo(0, 0);
 }
 
