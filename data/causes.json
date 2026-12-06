@@ -243,5 +243,85 @@
   { "id": "vapour-lock-hot", "title": "Hard to start when hot", "part": "Hot-start / fuel",
     "check": "Starts fine cold but cranks a long time to catch when hot, e.g. after a short stop.",
     "fix": "Try a small throttle opening (no choke) when hot. Persistent hot-start trouble can be a weak spark, hot fuel, or (on FI) a sensor - get it checked.",
-    "severity": "low", "seeMechanic": false, "video": "hard to start when hot engine fix" }
+    "severity": "low", "seeMechanic": false, "video": "hard to start when hot engine fix" },
+
+  { "id": "wheel-bearing", "title": "Worn wheel bearing", "part": "Wheel bearings",
+    "check": "A humming or growling that rises with speed; rock the wheel side-to-side off the ground and feel for play.",
+    "fix": "A worn wheel bearing needs replacing - a mechanic job. Don't ignore it; a seized bearing is dangerous.",
+    "severity": "medium", "seeMechanic": true, "video": "wheel bearing noise check replace" },
+
+  { "id": "fork-seal", "title": "Leaking fork seal / low fork oil", "part": "Front suspension",
+    "check": "Oily film on the front fork tubes, a dive or bounce that won't settle, or oil specks on the brake.",
+    "fix": "Replace the fork seals and oil - a mechanic job. Oil on the fork can also contaminate the front brake, so get it done.",
+    "severity": "medium", "seeMechanic": true, "video": "fork seal oil leak replace" },
+
+  { "id": "rear-shock", "title": "Worn rear shock / wrong preload", "part": "Rear suspension",
+    "check": "Bouncy or harsh rear, bottoming out over bumps, or the bike sagging a lot with a pillion/load.",
+    "fix": "Set the rear preload for your load (most bikes have a cam adjuster). A leaking or tired shock needs replacing.",
+    "severity": "low", "seeMechanic": true, "video": "rear shock absorber preload adjust replace" },
+
+  { "id": "ev-main-switch", "title": "Not in ready-to-ride state", "part": "Controls & ride mode",
+    "check": "Dash is on but it won't move: is the side-stand up, a drive mode selected, and the READY indicator showing? Many EVs lock out the throttle otherwise.",
+    "fix": "Raise the side-stand, select a drive mode, and wait for READY before twisting the throttle. Free, instant fix if this was it.",
+    "severity": "low", "seeMechanic": false, "video": "electric scooter not moving ready mode side stand" },
+
+  { "id": "ev-12v-aux", "title": "Dead 12V / auxiliary battery", "part": "Auxiliary battery",
+    "check": "Scooter is totally dead or the dash won't wake even though the main pack has charge. Some EVs use a small 12V battery for the dash, lights and boot.",
+    "fix": "Charge or replace the 12V aux battery. A dealer can confirm if the main pack is fine but the aux is flat.",
+    "severity": "medium", "seeMechanic": true, "video": "electric scooter 12v auxiliary battery dead" },
+
+  { "id": "ev-charger-fault", "title": "Charger brick / cable faulty", "part": "Charger",
+    "check": "Charger LED doesn't light or the scooter shows no charging; try a different known-good socket first.",
+    "fix": "Inspect the charger brick and cable for damage. A dead charger needs replacing - use the OEM charger for your model.",
+    "severity": "medium", "seeMechanic": true, "video": "electric scooter charger not working" },
+
+  { "id": "ev-charge-port", "title": "Charge port dirty or loose", "part": "Charge port",
+    "check": "Charging drops out or won't start; the connector feels loose, or the port looks dusty/wet or has bent pins.",
+    "fix": "Clean and firmly seat the connector. Keep the port dry and covered. Don't force a bent connector - get it checked.",
+    "severity": "low", "seeMechanic": false, "video": "electric scooter charging port clean connector" },
+
+  { "id": "ev-mains-socket", "title": "Wall socket / MCB problem", "part": "Mains supply",
+    "check": "Does anything else work on that socket? Has the home MCB tripped? Long thin extension cords also cause trouble.",
+    "fix": "Use a known-good 5A/15A wall socket and reset the MCB if tripped. Avoid flimsy extension leads for charging.",
+    "severity": "low", "seeMechanic": false, "video": "electric scooter not charging wall socket MCB" },
+
+  { "id": "ev-battery-degraded", "title": "Battery pack aged / degraded", "part": "Traction battery",
+    "check": "Range is clearly lower than when new and keeps dropping over the years, even with gentle riding.",
+    "fix": "Some capacity loss is normal with age; a sharp drop is a dealer/warranty matter. Help it last: avoid sitting at 100% or 0% and avoid parking in heat.",
+    "severity": "medium", "seeMechanic": true, "video": "electric scooter battery range degradation" },
+
+  { "id": "ev-cold-range", "title": "Cold (or very hot) weather", "part": "Battery conditions",
+    "check": "Range and charging speed drop in cold weather (and extreme heat). Worse on short winter trips.",
+    "fix": "Expect lower range when it's cold - nothing is wrong. Charge indoors if very cold, and let the pack warm up with gentle riding.",
+    "severity": "low", "seeMechanic": false, "video": "electric scooter range drop cold weather" },
+
+  { "id": "ev-eco-mode", "title": "High-speed / hard riding", "part": "Riding habits",
+    "check": "Lots of top-speed running, hard acceleration, two-up riding, or hills eat range fast.",
+    "fix": "Use Eco/City mode and steady speeds for maximum range. Hypermiling an EV makes a big difference.",
+    "severity": "low", "seeMechanic": false, "video": "electric scooter maximise range eco mode tips" },
+
+  { "id": "ev-bms-fault", "title": "Battery management (BMS) fault", "part": "BMS / battery",
+    "check": "A battery warning or specific error code on the display; can be a cell imbalance, sensor, or protection trip.",
+    "fix": "Note the exact code. Power-cycle (off, wait, on). If it stays, it needs a dealer with diagnostics - the high-voltage pack is not a DIY area.",
+    "severity": "medium", "seeMechanic": true, "video": "electric scooter BMS battery error code" },
+
+  { "id": "ev-motor-controller", "title": "Motor / controller fault", "part": "Motor & controller",
+    "check": "Power cuts, jerks, or a motor/controller error on the display.",
+    "fix": "Needs dealer diagnostics. Don't keep riding if power cuts unpredictably - stop somewhere safe.",
+    "severity": "high", "seeMechanic": true, "video": "electric scooter motor controller fault" },
+
+  { "id": "ev-thermal-limp", "title": "Overheat protection / limp mode", "part": "Thermal management",
+    "check": "Power drops or speed is capped after hard/long riding or in hot weather, often with a temperature warning.",
+    "fix": "Let the scooter cool and ride gently for a while. If it limps often in normal use, get it checked.",
+    "severity": "medium", "seeMechanic": false, "video": "electric scooter power reduced overheating limp mode" },
+
+  { "id": "ev-firmware", "title": "Software / display glitch", "part": "Firmware & display",
+    "check": "Frozen or odd display, a feature missing, or strange behaviour after an update.",
+    "fix": "Power-cycle it (off, wait, on). Install any pending OTA update from the companion app. A dealer can reflash if it persists.",
+    "severity": "low", "seeMechanic": false, "video": "electric scooter display frozen software update reset" },
+
+  { "id": "ev-hv-connector", "title": "Loose high-voltage / signal connector", "part": "Wiring & connectors",
+    "check": "Intermittent faults or cut-outs that change over bumps.",
+    "fix": "An EV's high-voltage wiring is NOT a DIY area - have a dealer inspect the connectors. Do not probe HV connectors yourself.",
+    "severity": "high", "seeMechanic": true, "video": "electric scooter intermittent power connector" }
 ]

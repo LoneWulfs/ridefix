@@ -45,6 +45,21 @@ function bikeName() {
   return b && b.id !== "generic" ? b.name : "";
 }
 
+function bikePowertrain() {
+  const b = state.selectedBike ? state.bikeById[state.selectedBike] : null;
+  return b ? (b.powertrain || "ice") : null;
+}
+
+function symVisible(s) {
+  if (!s) return false;
+  const p = bikePowertrain();
+  if (!p || p === "all") return true;
+  const sp = s.power || "both";
+  return sp === "both" || sp === p;
+}
+
+function visibleSymptoms() { return state.symptoms.filter(symVisible); }
+
 // ---------- live search links (never fabricated: they open a fresh search) ----------
 
 function ytURL(cause) {
@@ -107,7 +122,10 @@ function bikeSelector() {
 }
 
 function homeView() {
-  const quick = ["wont-start", "puncture", "overheating", "brakes-weak", "fi-light-on"]
+  const quickIds = bikePowertrain() === "ev"
+    ? ["ev-wont-turn-on", "ev-wont-charge", "ev-range-drop", "puncture", "brakes-weak"]
+    : ["wont-start", "puncture", "overheating", "brakes-weak", "fi-light-on"];
+  const quick = quickIds
     .map((id) => state.byId[id]).filter(Boolean)
     .map((s) => `<a class="chip" href="#/s/${esc(s.id)}">${esc(s.title)}</a>`).join("");
 
@@ -117,7 +135,7 @@ function homeView() {
     if (b) {
       const issues = (b.common || []).map((id) => state.byId[id]).filter(Boolean).map(symptomCard).join("");
       bikePanel = `<div class="panel note">
-          <strong>${esc(b.name)}</strong> <span class="tag">${esc(b.type)}</span>${b.cc ? `<span class="tag">${esc(b.cc)} cc</span>` : ""}${b.fi ? `<span class="tag">FI</span>` : ""}
+          <strong>${esc(b.name)}</strong> <span class="tag">${esc(b.type)}</span>${b.cc ? `<span class="tag">${esc(b.cc)} cc</span>` : ""}${b.powertrain === "ev" ? `<span class="tag">EV</span>` : (b.fi ? `<span class="tag">FI</span>` : "")}
           <p>${esc(b.note)}</p>
         </div>
         <h2>Common on your ${esc(b.name)}</h2>
@@ -125,12 +143,13 @@ function homeView() {
     }
   }
 
-  const all = state.symptoms.map(symptomCard).join("");
+  const vis = visibleSymptoms();
+  const all = vis.map(symptomCard).join("");
 
   app.innerHTML = `
     <h1>What's wrong with your bike?</h1>
     <p class="sub">Search a symptom, pick one below, or run a multi-symptom diagnosis. Everything works offline.</p>
-    <input class="search" id="q" type="search" placeholder="Search: won't start, FI light, chain noise, horn…" autocomplete="off">
+    <input class="search" id="q" type="search" placeholder="Search: won't start, charge, FI light, chain, horn…" autocomplete="off">
     ${bikeSelector()}
     <div id="results"></div>
     <a class="cta" href="#/diagnose">
@@ -142,9 +161,9 @@ function homeView() {
       <div class="chips">${quick}</div>
     </div>
     ${bikePanel}
-    <h2>All symptoms <span class="count">${state.symptoms.length}</span></h2>
+    <h2>All symptoms <span class="count">${vis.length}</span></h2>
     <div class="grid">${all}</div>
-    <p class="sub codes-link">Seeing a warning light? <a href="#/codes">Read about FI / engine error codes &rarr;</a></p>
+    <p class="sub codes-link">Seeing a warning light or error? <a href="#/codes">Read about error codes &rarr;</a></p>
   `;
 
   document.getElementById("bikesel").addEventListener("change", (e) => setBike(e.target.value));
@@ -154,7 +173,7 @@ function homeView() {
   q.addEventListener("input", () => {
     const term = q.value.trim().toLowerCase();
     if (!term) { results.innerHTML = ""; return; }
-    const hits = state.symptoms.filter((s) => {
+    const hits = visibleSymptoms().filter((s) => {
       const hay = (s.title + " " + s.category + " " + (s.keywords || []).join(" ")).toLowerCase();
       return hay.includes(term);
     });
@@ -195,8 +214,12 @@ function symptomView(id) {
 // ---------- multi-symptom diagnosis ----------
 
 function diagnoseView() {
+  const vis = visibleSymptoms();
+  const visIds = new Set(vis.map((s) => s.id));
+  [...state.dx].forEach((id) => { if (!visIds.has(id)) state.dx.delete(id); });
+
   const cats = {};
-  state.symptoms.forEach((s) => { (cats[s.category] = cats[s.category] || []).push(s); });
+  vis.forEach((s) => { (cats[s.category] = cats[s.category] || []).push(s); });
 
   const groups = Object.keys(cats).map((cat) => `
     <fieldset class="dxgroup">
@@ -289,28 +312,22 @@ function computeDx() {
 // ---------- error codes reference ----------
 
 function codesView() {
-  const b = state.selectedBike ? state.bikeById[state.selectedBike] : null;
   const name = bikeName();
-  const codeSearch = "https://www.google.com/search?q=" + encodeURIComponent(((name || "motorcycle") + " FI error code list meaning").trim());
-  const ytSearch = "https://www.youtube.com/results?search_query=" + encodeURIComponent(((name || "motorcycle") + " FI light read error code").trim());
+  const isEv = bikePowertrain() === "ev";
+  const subject = name || (isEv ? "electric scooter" : "motorcycle");
+  const codeSearch = "https://www.google.com/search?q=" + encodeURIComponent((subject + (isEv ? " error code meaning" : " FI error code list meaning")).trim());
+  const ytSearch = "https://www.youtube.com/results?search_query=" + encodeURIComponent((subject + (isEv ? " error code fix" : " FI light read error code")).trim());
 
-  app.innerHTML = `
-    <a class="back" href="#/">&larr; Home</a>
-    <h1>FI / engine error codes</h1>
-    <p class="sub">What the warning light is telling you on a fuel-injected (FI/EFI) bike.</p>
-    ${bikeSelector()}
-
+  const iceBody = `
     <div class="panel note">
       <strong>The FI / engine (MIL) light</strong>
       <p>On an FI bike, the engine-shaped or "FI" light signals a fault the ECU has detected. A steady light during a ride, or the bike dropping into a weak "limp" mode, means read the code soon. A quick flash at ignition-on that then goes out is just the normal self-check.</p>
     </div>
-
     <div class="panel">
       <strong>How to read the blink code</strong>
       <p>Most Indian FI bikes flash the fault number on the MIL light as a pattern of <em>long</em> and <em>short</em> blinks (long = tens, short = units). The exact way to enter the read mode and the code meanings are <strong>brand- and model-specific</strong>, so match the pattern to your model's list.</p>
       <p class="muted">Many showrooms and some phone apps can read codes directly. A workshop scanner is the surest way.</p>
     </div>
-
     <div class="panel">
       <strong>Common fault areas (what a code usually points to)</strong>
       <ul class="codelist">
@@ -323,14 +340,45 @@ function codesView() {
         <li><strong>Wiring / connector</strong> - a loose or corroded plug mimics a sensor failure.</li>
       </ul>
       <p class="muted">Clearing a code without fixing the cause just brings it back. Fix the fault, then reset.</p>
-    </div>
+    </div>`;
 
+  const evBody = `
+    <div class="panel note">
+      <strong>The display warning / error code</strong>
+      <p>An electric scooter shows faults as a code or warning on the digital dash or in its companion app - there's no engine blink light. A steady warning, a sudden power cut, or a capped speed means read it and act soon.</p>
+    </div>
+    <div class="panel">
+      <strong>First steps that often clear it</strong>
+      <ul class="codelist">
+        <li><strong>Power-cycle</strong> - switch off, wait ~30 seconds, switch on.</li>
+        <li><strong>Check the app</strong> - it usually explains the code and flags pending <strong>firmware / OTA updates</strong>; install them.</li>
+        <li><strong>Removable batteries</strong> - make sure each pack is firmly seated and the contacts are clean and dry.</li>
+      </ul>
+      <p class="muted">Note the exact code before you clear it - it tells the dealer what happened.</p>
+    </div>
+    <div class="panel">
+      <strong>Common fault areas (what a code usually points to)</strong>
+      <ul class="codelist">
+        <li><strong>BMS / battery</strong> - cell imbalance, a sensor, or a protection trip.</li>
+        <li><strong>Motor / controller</strong> - power cuts, jerks, or limited speed.</li>
+        <li><strong>Charger / charging</strong> - won't charge, slow charge, or a port fault.</li>
+        <li><strong>Thermal</strong> - overheat protection (limp mode) in heat or after hard riding.</li>
+        <li><strong>Sensor / connector</strong> - a loose plug can mimic a bigger fault.</li>
+      </ul>
+      <p class="muted">The high-voltage system is <strong>not</strong> a DIY area. A code that won't clear needs the dealer.</p>
+    </div>`;
+
+  app.innerHTML = `
+    <a class="back" href="#/">&larr; Home</a>
+    <h1>${isEv ? "EV error codes & warnings" : "FI / engine error codes"}</h1>
+    <p class="sub">${isEv ? "What the warning or error on your electric scooter's display means." : "What the warning light is telling you on a fuel-injected (FI/EFI) bike."}</p>
+    ${bikeSelector()}
+    ${isEv ? evBody : iceBody}
     <div class="links big">
-      <a class="lnk yt" href="${esc(ytSearch)}" target="_blank" rel="noopener">▶ How to read codes on ${esc(name || "your bike")}</a>
-      <a class="lnk web" href="${esc(codeSearch)}" target="_blank" rel="noopener">🔎 ${esc(name || "Your bike")} error-code list</a>
+      <a class="lnk yt" href="${esc(ytSearch)}" target="_blank" rel="noopener">▶ How to read codes on ${esc(name || (isEv ? "your scooter" : "your bike"))}</a>
+      <a class="lnk web" href="${esc(codeSearch)}" target="_blank" rel="noopener">🔎 ${esc(name || (isEv ? "Your scooter" : "Your bike"))} error-code list</a>
     </div>
-
-    <p class="sub"><a href="#/s/fi-light-on">See the FI warning-light symptom &rarr;</a></p>
+    <p class="sub"><a href="#/s/${isEv ? "ev-error-display" : "fi-light-on"}">See the ${isEv ? "EV error-display" : "FI warning-light"} symptom &rarr;</a></p>
     <div class="panel"><div class="report"><a href="https://github.com/LoneWulfs/ridefix/issues/new" target="_blank" rel="noopener">Know your model's exact codes? Help us add them &rarr;</a></div></div>
   `;
 

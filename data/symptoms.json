@@ -1,5 +1,5 @@
 [
-  { "id": "wont-start", "title": "Bike won't start", "category": "Starting & Electrical",
+  { "id": "wont-start", "title": "Bike won't start", "category": "Starting & Electrical", "power": "ice",
     "keywords": ["no start", "dead", "self start", "crank", "not starting", "kick"],
     "causes": [
       { "id": "weak-battery", "likelihood": "high" },
@@ -10,7 +10,7 @@
       { "id": "starter-fault", "likelihood": "low" }
     ] },
 
-  { "id": "starts-then-dies", "title": "Starts but stalls / dies immediately", "category": "Engine & Performance",
+  { "id": "starts-then-dies", "title": "Starts but stalls / dies immediately", "category": "Engine & Performance", "power": "ice",
     "keywords": ["stalls", "dies", "cuts off", "shuts off", "won't idle", "idle"],
     "causes": [
       { "id": "choke-coldstart", "likelihood": "high" },
@@ -20,7 +20,7 @@
       { "id": "fi-sensor-fault", "likelihood": "low" }
     ] },
 
-  { "id": "low-mileage", "title": "Poor mileage / fuel economy dropped", "category": "Fuel & Mileage",
+  { "id": "low-mileage", "title": "Poor mileage / fuel economy dropped", "category": "Fuel & Mileage", "power": "ice",
     "keywords": ["mileage", "average", "fuel", "petrol", "economy", "kmpl"],
     "causes": [
       { "id": "dirty-air-filter", "likelihood": "high" },
@@ -32,7 +32,7 @@
       { "id": "chain-slack", "likelihood": "low" }
     ] },
 
-  { "id": "chain-noise", "title": "Chain noise / jerky drive", "category": "Transmission & Clutch",
+  { "id": "chain-noise", "title": "Chain noise / jerky drive", "category": "Transmission & Clutch", "power": "ice",
     "keywords": ["chain", "sprocket", "jerk", "clunk", "noise", "rattle"],
     "causes": [
       { "id": "dry-chain", "likelihood": "high" },
@@ -40,7 +40,7 @@
       { "id": "worn-chain-sprockets", "likelihood": "medium" }
     ] },
 
-  { "id": "clutch-gears", "title": "Clutch slips or gears hard to shift", "category": "Transmission & Clutch",
+  { "id": "clutch-gears", "title": "Clutch slips or gears hard to shift", "category": "Transmission & Clutch", "power": "ice",
     "keywords": ["clutch", "slip", "gear", "shift", "false neutral", "hard gear"],
     "causes": [
       { "id": "clutch-play", "likelihood": "high" },
@@ -48,7 +48,7 @@
       { "id": "worn-clutch-plates", "likelihood": "medium" }
     ] },
 
-  { "id": "brakes-weak", "title": "Brakes weak, spongy, or squealing", "category": "Brakes",
+  { "id": "brakes-weak", "title": "Brakes weak, spongy, or squealing", "category": "Brakes", "power": "both",
     "keywords": ["brake", "spongy", "squeal", "no braking", "soft", "disc", "drum"],
     "causes": [
       { "id": "worn-pads-shoes", "likelihood": "high" },
@@ -56,7 +56,7 @@
       { "id": "brake-fluid-air", "likelihood": "medium" }
     ] },
 
-  { "id": "overheating", "title": "Engine overheating / loses power when hot", "category": "Engine & Performance",
+  { "id": "overheating", "title": "Engine overheating / loses power when hot", "category": "Engine & Performance", "power": "ice",
     "keywords": ["overheat", "hot", "temperature", "coolant", "seize"],
     "causes": [
       { "id": "low-old-oil", "likelihood": "high" },
@@ -66,7 +66,7 @@
       { "id": "low-idle-carb", "likelihood": "low" }
     ] },
 
-  { "id": "vibration", "title": "Excess vibration at speed", "category": "Handling & Ride",
+  { "id": "vibration", "title": "Excess vibration at speed", "category": "Handling & Ride", "power": "both",
     "keywords": ["vibration", "shake", "wobble", "buzzing", "handlebar"],
     "causes": [
       { "id": "wheel-balance", "likelihood": "high" },
@@ -75,7 +75,7 @@
       { "id": "bent-rim", "likelihood": "low" }
     ] },
 
-  { "id": "puncture", "title": "Puncture / flat tyre (roadside)", "category": "Tyres & Wheels",
+  { "id": "puncture", "title": "Puncture / flat tyre (roadside)", "category": "Tyres & Wheels", "power": "both",
     "keywords": ["puncture", "flat", "tyre", "tube", "deflate", "nail"],
     "causes": [
       { "id": "tubeless-puncture", "likelihood": "high" },
@@ -83,7 +83,7 @@
       { "id": "valve-bead-leak", "likelihood": "low" }
     ] },
 
-  { "id": "battery-drains", "title": "Battery keeps dying", "category": "Starting & Electrical",
+  { "id": "battery-drains", "title": "Battery keeps dying", "category": "Starting & Electrical", "power": "ice",
     "keywords": ["battery", "drain", "flat", "charging", "dead overnight"],
     "causes": [
       { "id": "weak-battery", "likelihood": "high" },
@@ -91,7 +91,7 @@
       { "id": "parasitic-draw", "likelihood": "medium" }
     ] },
 
-  { "id": "smoke", "title": "Smoke from the exhaust", "category": "Engine & Performance",
+  { "id": "smoke", "title": "Smoke from the exhaust", "category": "Engine & Performance", "power": "ice",
     "keywords": ["smoke", "exhaust", "white smoke", "blue smoke", "black smoke"],
     "causes": [
       { "id": "worn-rings-seals", "likelihood": "medium" },
@@ -99,7 +99,7 @@
       { "id": "coolant-low", "likelihood": "low" }
     ] },
 
-  { "id": "lights-electrical", "title": "Lights dim / flicker / electrical glitches", "category": "Starting & Electrical",
+  { "id": "lights-electrical", "title": "Lights dim / flicker / electrical glitches", "category": "Starting & Electrical", "power": "both",
     "keywords": ["headlight", "dim", "flicker", "electrical", "fuse", "glitch"],
     "causes": [
       { "id": "loose-wiring", "likelihood": "high" },
@@ -108,7 +108,7 @@
       { "id": "weak-battery", "likelihood": "low" }
     ] },
 
-  { "id": "pickup-loss", "title": "Poor pickup / lack of power", "category": "Engine & Performance",
+  { "id": "pickup-loss", "title": "Poor pickup / lack of power", "category": "Engine & Performance", "power": "ice",
     "keywords": ["pickup", "power", "slow", "sluggish", "acceleration"],
     "causes": [
       { "id": "dirty-air-filter", "likelihood": "high" },
@@ -118,7 +118,7 @@
       { "id": "fi-sensor-fault", "likelihood": "low" }
     ] },
 
-  { "id": "wont-idle-cold", "title": "Hard to start when cold", "category": "Starting & Electrical",
+  { "id": "wont-idle-cold", "title": "Hard to start when cold", "category": "Starting & Electrical", "power": "ice",
     "keywords": ["cold start", "morning", "hard start", "choke"],
     "causes": [
       { "id": "choke-coldstart", "likelihood": "high" },
@@ -126,7 +126,7 @@
       { "id": "fouled-plug", "likelihood": "medium" }
     ] },
 
-  { "id": "fi-light-on", "title": "FI / engine warning light on", "category": "Electronics & Sensors",
+  { "id": "fi-light-on", "title": "FI / engine warning light on", "category": "Electronics & Sensors", "power": "ice",
     "keywords": ["fi light", "engine light", "check engine", "mil", "warning light", "error code", "fuel injection"],
     "causes": [
       { "id": "fi-sensor-fault", "likelihood": "high" },
@@ -134,7 +134,7 @@
       { "id": "overdue-service", "likelihood": "low" }
     ] },
 
-  { "id": "horn-not-working", "title": "Horn not working", "category": "Electronics & Sensors",
+  { "id": "horn-not-working", "title": "Horn not working", "category": "Electronics & Sensors", "power": "both",
     "keywords": ["horn", "beep", "silent", "no sound"],
     "causes": [
       { "id": "horn-fault", "likelihood": "high" },
@@ -143,7 +143,7 @@
       { "id": "loose-wiring", "likelihood": "medium" }
     ] },
 
-  { "id": "indicators-not-working", "title": "Indicators / turn signals faulty", "category": "Electronics & Sensors",
+  { "id": "indicators-not-working", "title": "Indicators / turn signals faulty", "category": "Electronics & Sensors", "power": "both",
     "keywords": ["indicator", "turn signal", "blinker", "flasher", "not blinking", "led"],
     "causes": [
       { "id": "indicator-flasher", "likelihood": "high" },
@@ -152,7 +152,7 @@
       { "id": "weak-battery", "likelihood": "low" }
     ] },
 
-  { "id": "speedo-not-working", "title": "Speedometer / odometer not working", "category": "Electronics & Sensors",
+  { "id": "speedo-not-working", "title": "Speedometer / odometer not working", "category": "Electronics & Sensors", "power": "both",
     "keywords": ["speedometer", "speedo", "odometer", "console", "cluster", "sensor"],
     "causes": [
       { "id": "speedo-sensor", "likelihood": "high" },
@@ -160,7 +160,7 @@
       { "id": "blown-fuse-relay", "likelihood": "low" }
     ] },
 
-  { "id": "self-start-weak", "title": "Self-start weak / clicks / cranks slowly", "category": "Starting & Electrical",
+  { "id": "self-start-weak", "title": "Self-start weak / clicks / cranks slowly", "category": "Starting & Electrical", "power": "ice",
     "keywords": ["self start", "slow crank", "click", "weak starter", "button"],
     "causes": [
       { "id": "weak-battery", "likelihood": "high" },
@@ -169,7 +169,7 @@
       { "id": "loose-wiring", "likelihood": "low" }
     ] },
 
-  { "id": "misfire-jerky", "title": "Misfires / jerks at steady throttle", "category": "Engine & Performance",
+  { "id": "misfire-jerky", "title": "Misfires / jerks at steady throttle", "category": "Engine & Performance", "power": "ice",
     "keywords": ["misfire", "jerk", "surge", "hesitate", "splutter", "cut out"],
     "causes": [
       { "id": "fouled-plug", "likelihood": "high" },
@@ -179,7 +179,7 @@
       { "id": "dirty-air-filter", "likelihood": "low" }
     ] },
 
-  { "id": "pulls-to-side", "title": "Bike pulls to one side / unstable", "category": "Handling & Ride",
+  { "id": "pulls-to-side", "title": "Bike pulls to one side / unstable", "category": "Handling & Ride", "power": "both",
     "keywords": ["pulls", "wander", "unstable", "alignment", "steering", "drift"],
     "causes": [
       { "id": "tyre-pressure", "likelihood": "high" },
@@ -188,7 +188,7 @@
       { "id": "bent-rim", "likelihood": "low" }
     ] },
 
-  { "id": "engine-knocking", "title": "Engine knocking / pinging sound", "category": "Engine & Performance",
+  { "id": "engine-knocking", "title": "Engine knocking / pinging sound", "category": "Engine & Performance", "power": "ice",
     "keywords": ["knock", "ping", "pinking", "detonation", "tapping", "rattle"],
     "causes": [
       { "id": "engine-knock-fuel", "likelihood": "high" },
@@ -197,7 +197,7 @@
       { "id": "overdue-service", "likelihood": "low" }
     ] },
 
-  { "id": "starts-hard-hot", "title": "Hard to start when hot", "category": "Starting & Electrical",
+  { "id": "starts-hard-hot", "title": "Hard to start when hot", "category": "Starting & Electrical", "power": "ice",
     "keywords": ["hot start", "restart", "after stop", "heat soak"],
     "causes": [
       { "id": "vapour-lock-hot", "likelihood": "high" },
@@ -206,11 +206,90 @@
       { "id": "fi-sensor-fault", "likelihood": "low" }
     ] },
 
-  { "id": "fuel-smell-leak", "title": "Petrol smell / fuel leak", "category": "Fuel & Mileage",
+  { "id": "fuel-smell-leak", "title": "Petrol smell / fuel leak", "category": "Fuel & Mileage", "power": "ice",
     "keywords": ["petrol smell", "fuel leak", "leaking", "smell", "overflow", "drip"],
     "causes": [
       { "id": "fuel-leak", "likelihood": "high" },
       { "id": "rich-mixture", "likelihood": "medium" },
       { "id": "clogged-fuel-system", "likelihood": "low" }
+    ] },
+
+  { "id": "wheel-bearing-noise", "title": "Humming / wheel bearing noise", "category": "Handling & Ride", "power": "both",
+    "keywords": ["humming", "growl", "bearing", "wheel noise", "drone"],
+    "causes": [
+      { "id": "wheel-bearing", "likelihood": "high" },
+      { "id": "wheel-balance", "likelihood": "medium" },
+      { "id": "bent-rim", "likelihood": "low" }
+    ] },
+
+  { "id": "suspension-issue", "title": "Suspension soft / fork oil leak / bouncy", "category": "Handling & Ride", "power": "both",
+    "keywords": ["suspension", "fork", "shock", "bouncy", "bottoming", "leak", "soft"],
+    "causes": [
+      { "id": "fork-seal", "likelihood": "high" },
+      { "id": "rear-shock", "likelihood": "medium" },
+      { "id": "loose-fasteners", "likelihood": "low" }
+    ] },
+
+  { "id": "ev-wont-turn-on", "title": "EV won't power on / no response", "category": "Electric", "power": "ev",
+    "keywords": ["ev", "electric", "won't turn on", "dead", "no power", "not starting", "dash off"],
+    "causes": [
+      { "id": "ev-main-switch", "likelihood": "high" },
+      { "id": "ev-12v-aux", "likelihood": "high" },
+      { "id": "ev-firmware", "likelihood": "medium" },
+      { "id": "ev-hv-connector", "likelihood": "low" }
+    ] },
+
+  { "id": "ev-range-drop", "title": "EV range dropped / drains fast", "category": "Electric", "power": "ev",
+    "keywords": ["ev", "electric", "range", "battery", "charge gone", "drains fast", "low range"],
+    "causes": [
+      { "id": "ev-battery-degraded", "likelihood": "high" },
+      { "id": "ev-eco-mode", "likelihood": "high" },
+      { "id": "tyre-pressure", "likelihood": "medium" },
+      { "id": "ev-cold-range", "likelihood": "medium" },
+      { "id": "dragging-brake", "likelihood": "low" }
+    ] },
+
+  { "id": "ev-wont-charge", "title": "EV won't charge", "category": "Electric", "power": "ev",
+    "keywords": ["ev", "electric", "won't charge", "not charging", "charger", "no charge"],
+    "causes": [
+      { "id": "ev-charger-fault", "likelihood": "high" },
+      { "id": "ev-mains-socket", "likelihood": "high" },
+      { "id": "ev-charge-port", "likelihood": "medium" },
+      { "id": "ev-bms-fault", "likelihood": "low" }
+    ] },
+
+  { "id": "ev-slow-charge", "title": "EV charging very slowly", "category": "Electric", "power": "ev",
+    "keywords": ["ev", "electric", "slow charge", "charging slow", "takes long"],
+    "causes": [
+      { "id": "ev-mains-socket", "likelihood": "high" },
+      { "id": "ev-cold-range", "likelihood": "medium" },
+      { "id": "ev-charger-fault", "likelihood": "medium" },
+      { "id": "ev-battery-degraded", "likelihood": "low" }
+    ] },
+
+  { "id": "ev-power-cut", "title": "EV loses power / cuts out riding", "category": "Electric", "power": "ev",
+    "keywords": ["ev", "electric", "power cut", "cuts out", "stops", "limp", "jerk"],
+    "causes": [
+      { "id": "ev-thermal-limp", "likelihood": "high" },
+      { "id": "ev-bms-fault", "likelihood": "medium" },
+      { "id": "ev-motor-controller", "likelihood": "medium" },
+      { "id": "ev-hv-connector", "likelihood": "low" }
+    ] },
+
+  { "id": "ev-error-display", "title": "EV error code / warning on display", "category": "Electric", "power": "ev",
+    "keywords": ["ev", "electric", "error code", "warning", "fault", "display", "light"],
+    "causes": [
+      { "id": "ev-bms-fault", "likelihood": "high" },
+      { "id": "ev-firmware", "likelihood": "medium" },
+      { "id": "ev-motor-controller", "likelihood": "medium" },
+      { "id": "ev-hv-connector", "likelihood": "low" }
+    ] },
+
+  { "id": "ev-overheat", "title": "EV battery / motor overheating", "category": "Electric", "power": "ev",
+    "keywords": ["ev", "electric", "overheat", "hot battery", "temperature", "limp"],
+    "causes": [
+      { "id": "ev-thermal-limp", "likelihood": "high" },
+      { "id": "ev-battery-degraded", "likelihood": "low" },
+      { "id": "ev-eco-mode", "likelihood": "low" }
     ] }
 ]

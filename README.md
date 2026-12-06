@@ -24,10 +24,12 @@ figure out *what's likely wrong* and *what you can safely check or fix yourself*
   warning light, horn, indicators, speedo, charging — plus a **FI / engine
   error-code** reference explaining the MIL blink codes and what each fault area
   means.
-- **Know your bike.** 30+ common India models (Splendor, Activa, Shine, Pulsar,
-  Classic 350, Apache, FZ, R15, Duke, Dominar, Himalayan, Jupiter, NTorq…) for
-  model-specific notes and the issues that bike tends to have. Not listed?
-  "Other" covers the universal stuff.
+- **Petrol & electric.** 45+ common India models — commuters, sportbikes,
+  cruisers and scooters (Splendor, Activa, Shine, Pulsar, Classic 350, Apache,
+  FZ, R15, Duke, Dominar, Himalayan…) **plus EV scooters** (Ola S1, Ather 450,
+  TVS iQube, Bajaj Chetak, Hero Vida). Pick your bike and RideFix shows the
+  symptoms that actually apply to it — petrol bikes get engine/fuel/chain help,
+  EVs get battery/charging/range/BMS help. Not listed? "Other" shows everything.
 - **Feedback.** Mark any fix 👍/👎 (saved on your device) and report a wrong or
   missing problem in one tap.
 - **Roadside quick help.** One tap to the emergencies: won't start, puncture,
@@ -56,10 +58,11 @@ python -m http.server 8000
 
 The bike models and troubleshooting content live in three editable JSON files:
 
-- [`data/bikes.json`](data/bikes.json) — models, types, FI flag, and
-  model-specific notes
+- [`data/bikes.json`](data/bikes.json) — models, types, FI flag, and a
+  `powertrain` (`ice` / `ev` / `all`) that decides which symptoms show
 - [`data/symptoms.json`](data/symptoms.json) — each symptom links to the causes
-  that explain it, with a per-symptom likelihood
+  that explain it, with a per-symptom likelihood and a `power` tag
+  (`ice` / `ev` / `both`)
 - [`data/causes.json`](data/causes.json) — the canonical causes (part, check,
   fix, severity, see-mechanic, video search seed, error-code note). Because
   symptoms *reference* causes by id, one cause (e.g. a weak battery) can be shared
