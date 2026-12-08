@@ -2,7 +2,7 @@
   { "id": "weak-battery", "title": "Weak or dead battery", "part": "Battery & charging",
     "check": "Self-start only clicks or cranks slowly, horn and indicators are weak, headlight dims while cranking.",
     "fix": "Try the kick-start. Charge the battery and clean/tighten the terminals. In India's heat batteries often last only 2-3 years, so an old one likely needs replacing.",
-    "severity": "low", "seeMechanic": false, "video": "battery check charge and replace" },
+    "severity": "low", "seeMechanic": false, "video": "battery check charge and replace", "videos": [ { "t": "Does your battery need replacing?", "u": "https://www.youtube.com/watch?v=E7aZmz0tB1M" }, { "t": "Test a battery with a multimeter", "u": "https://www.youtube.com/watch?v=aj1n5T2w2PQ" } ], "buy": "motorcycle battery 12v" },
 
   { "id": "kill-switch-sidestand", "title": "Kill switch OFF / side-stand down", "part": "Controls & safety cut-off",
     "check": "Check the red kill switch (must be on RUN) and that the side-stand is fully up. Many bikes won't start in gear with the stand down.",
@@ -17,7 +17,7 @@
   { "id": "fouled-plug", "title": "Fouled or faulty spark plug", "part": "Spark plug & ignition",
     "check": "Engine cranks but never fires, or runs rough and misfires. A wet, black or heavily deposited plug points here.",
     "fix": "Remove, clean and re-gap the plug, or swap a spare (cheap to carry). If it keeps fouling, get the mixture checked.",
-    "severity": "low", "seeMechanic": false, "video": "spark plug clean check gap replace" },
+    "severity": "low", "seeMechanic": false, "video": "spark plug clean check gap replace", "videos": [ { "t": "Clean a bike spark plug", "u": "https://www.youtube.com/watch?v=y1osv-_yKW8" }, { "t": "Set the spark plug gap", "u": "https://www.youtube.com/watch?v=VpK42059NOk" } ], "buy": "motorcycle spark plug" },
 
   { "id": "starter-fault", "title": "Starter motor or relay fault", "part": "Starter system",
     "check": "Battery is good but pressing start does nothing (no click), or the starter spins without turning the engine.",
@@ -37,7 +37,7 @@
   { "id": "dirty-air-filter", "title": "Dirty or clogged air filter", "part": "Air filter",
     "check": "Gradual loss of power and mileage; filter looks grey/black and clogged.",
     "fix": "Clean (foam type) or replace the air filter. One of the cheapest, biggest wins for mileage and pickup.",
-    "severity": "low", "seeMechanic": false, "video": "air filter clean replace" },
+    "severity": "low", "seeMechanic": false, "video": "air filter clean replace", "videos": [ { "t": "Air filter replacement (step by step)", "u": "https://www.youtube.com/watch?v=6fNuwMOYp5w" }, { "t": "Clean the airbox of any bike", "u": "https://www.youtube.com/watch?v=qE-nPVfqSzA" } ], "buy": "motorcycle air filter" },
 
   { "id": "clogged-fuel-system", "title": "Clogged fuel system (injector/carb/filter)", "part": "Fuel system",
     "check": "Hesitation and power loss at higher throttle; fuel seems to starve.",
@@ -68,7 +68,7 @@
   { "id": "low-old-oil", "title": "Low or old engine oil", "part": "Engine oil",
     "check": "Oil low on the dipstick/window or long overdue; engine feels hot and noisy.",
     "fix": "Top up or change the oil immediately. Running low can seize the engine.",
-    "severity": "high", "seeMechanic": false, "video": "engine oil check change" },
+    "severity": "high", "seeMechanic": false, "video": "engine oil check change", "videos": [ { "t": "Change motorcycle oil in 20 min", "u": "https://www.youtube.com/watch?v=zvu-o7QyozU" }, { "t": "Oil + oil filter change", "u": "https://www.youtube.com/watch?v=Py90-BziD14" } ], "buy": "motorcycle engine oil" },
 
   { "id": "wrong-oil-grade", "title": "Wrong or worn-out engine oil", "part": "Engine oil grade",
     "check": "Hard shifting and false neutrals, often with overdue oil. Wet clutches share the engine oil.",
@@ -103,7 +103,7 @@
   { "id": "clutch-play", "title": "Clutch cable play wrong", "part": "Clutch adjustment",
     "check": "Too much free play = incomplete engagement; too little = slipping/dragging.",
     "fix": "Set lever free play (about 10-15 mm at the lever) and lubricate the cable.",
-    "severity": "low", "seeMechanic": false, "video": "clutch cable free play adjustment" },
+    "severity": "low", "seeMechanic": false, "video": "clutch cable free play adjustment", "videos": [ { "t": "Adjust your clutch cable", "u": "https://www.youtube.com/watch?v=CxvCC_PWk50" }, { "t": "60-second clutch adjustment", "u": "https://www.youtube.com/watch?v=K7zgPRgGzCI" } ], "buy": "motorcycle clutch cable" },
 
   { "id": "worn-clutch-plates", "title": "Worn clutch plates", "part": "Clutch",
     "check": "Revs rise but speed doesn't (slipping), especially uphill or in a high gear.",
@@ -113,12 +113,12 @@
   { "id": "dry-chain", "title": "Dry or dirty chain", "part": "Drive chain",
     "check": "Chain looks dry, rusty or caked with grime; squeaks or rattles.",
     "fix": "Clean and lube the chain every ~500 km (more in monsoon). Never ride a dry chain.",
-    "severity": "low", "seeMechanic": false, "video": "chain clean lube maintenance" },
+    "severity": "low", "seeMechanic": false, "video": "chain clean lube maintenance", "videos": [ { "t": "Clean & lube your chain (right way)", "u": "https://www.youtube.com/watch?v=KRgG21OBjcE" }, { "t": "Chain clean & lube - Sportsbikeshop", "u": "https://www.youtube.com/watch?v=mtxkoA-mz_U" } ], "buy": "chain lube and cleaner motorcycle" },
 
   { "id": "chain-slack", "title": "Chain slack wrong", "part": "Chain tension",
     "check": "Jerky power delivery; chain slaps the swingarm or has almost no play.",
     "fix": "Adjust to spec slack (commonly 20-30 mm; check your manual). Too tight wears sprockets and kills mileage.",
-    "severity": "medium", "seeMechanic": false, "video": "chain slack adjustment tension" },
+    "severity": "medium", "seeMechanic": false, "video": "chain slack adjustment tension", "videos": [ { "t": "Check & adjust your chain", "u": "https://www.youtube.com/watch?v=RA6OPG_cFms" }, { "t": "Adjust chain slack: bolt & cam type", "u": "https://www.youtube.com/watch?v=hH2D-_kNtzc" } ] },
 
   { "id": "worn-chain-sprockets", "title": "Worn chain and sprockets", "part": "Chain & sprockets",
     "check": "Chain can be pulled away from the rear sprocket; teeth look hooked/sharp.",
@@ -128,7 +128,7 @@
   { "id": "worn-pads-shoes", "title": "Worn brake pads or shoes", "part": "Brake friction",
     "check": "Poor bite, metallic squeal, lever/pedal travels far before biting.",
     "fix": "Replace pads/shoes. Brakes are safety-critical - don't delay.",
-    "severity": "high", "seeMechanic": true, "video": "brake pads shoes replacement" },
+    "severity": "high", "seeMechanic": true, "video": "brake pads shoes replacement", "videos": [ { "t": "Change front disc brake pads", "u": "https://www.youtube.com/watch?v=iRtLoll2j5M" }, { "t": "Changing motorcycle brake pads", "u": "https://www.youtube.com/watch?v=Wn8VtC1ZHr8" } ], "buy": "motorcycle brake pads" },
 
   { "id": "brake-freeplay", "title": "Drum brake free-play off", "part": "Brake adjustment",
     "check": "Lever or pedal has too much travel before anything happens (drum brakes).",
@@ -153,7 +153,7 @@
   { "id": "tubeless-puncture", "title": "Tubeless tyre puncture", "part": "Tyres (tubeless)",
     "check": "Slow deflation; you can often see the nail/object still in the tread.",
     "fix": "A tubeless plug kit + mini pump gets you going in minutes. Leave the object in until you can plug it, then ride gently to a shop.",
-    "severity": "medium", "seeMechanic": false, "video": "tubeless tyre puncture plug repair roadside" },
+    "severity": "medium", "seeMechanic": false, "video": "tubeless tyre puncture plug repair roadside", "videos": [ { "t": "Plug a puncture with a repair kit", "u": "https://www.youtube.com/watch?v=w5Huq0gwDRw" }, { "t": "Grand Pitstop tyre repair kit (India)", "u": "https://www.youtube.com/watch?v=g7jAYid2ZNM" } ], "buy": "tubeless tyre puncture repair kit motorcycle" },
 
   { "id": "tube-puncture", "title": "Tube-type tyre puncture", "part": "Tyres (tube)",
     "check": "Rapid deflation; common on commuter bikes with tubes.",

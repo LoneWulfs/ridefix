@@ -156,8 +156,11 @@ h2 .count { font-size: 0.8rem; color: var(--muted); font-weight: 600; background
 .links.big { margin: 16px 0; }
 .lnk { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 600; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); }
 .lnk.yt { color: #ff6b6b; background: rgba(255,107,107,0.08); border-color: rgba(255,107,107,0.25); }
+.lnk.yt.ghost { color: var(--muted); background: transparent; }
 .lnk.web { color: var(--text); background: var(--surface-2); }
+.lnk.buy { color: var(--accent); background: rgba(255,122,61,0.1); border-color: rgba(255,122,61,0.3); }
 .lnk:hover { border-color: var(--accent); }
+.cause-ic { margin-right: 7px; font-size: 1.05rem; }
 
 /* feedback */
 .fb { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.05); }

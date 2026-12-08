@@ -74,16 +74,39 @@ function webURL(cause) {
   const q = [bikeName(), cause.video].filter(Boolean).join(" ") + (bikeName() ? "" : " motorcycle") + " how to fix";
   return "https://www.google.com/search?q=" + encodeURIComponent(q.trim());
 }
+function buyURL(c) {
+  const q = c.buy || (c.part ? c.part + " motorcycle" : "motorcycle spare part");
+  return "https://www.amazon.in/s?k=" + encodeURIComponent(q);
+}
+
+const PART_ICONS = [
+  [/charge port|charger|mains/i, "🔌"], [/batter|charg/i, "🔋"], [/spark|ignition/i, "⚡"],
+  [/air filter/i, "🌬️"], [/chain|sprocket/i, "⛓️"], [/clutch/i, "⚙️"], [/brake/i, "🛑"],
+  [/tyre|wheel|rim/i, "🛞"], [/oil/i, "🛢️"], [/fuel|injector|mixture|carburettor/i, "⛽"],
+  [/coolant|radiator|thermal|cooling|heat/i, "🌡️"],
+  [/wiring|fuse|relay|switch|horn|indicator|instrument|electronic|controller|bms|firmware|aux/i, "🔌"],
+  [/starter/i, "🔘"], [/suspension/i, "🪛"], [/steering|frame/i, "🧭"], [/battery|traction/i, "🔋"],
+];
+function iconFor(part) {
+  if (!part) return "🔧";
+  for (const [re, ic] of PART_ICONS) if (re.test(part)) return ic;
+  return "🔧";
+}
 
 // ---------- shared cause renderer ----------
 
 function causeBlock(c, badgeClass, badgeText, subText) {
   const vote = state.feedback[c.id];
+  const vids = c.videos || [];
+  const vidLinks = vids.length
+    ? vids.map((v) => `<a class="lnk yt" href="${esc(v.u)}" target="_blank" rel="noopener">▶ ${esc(v.t)}</a>`).join("") +
+      `<a class="lnk yt ghost" href="${esc(ytURL(c))}" target="_blank" rel="noopener">▶ More</a>`
+    : `<a class="lnk yt" href="${esc(ytURL(c))}" target="_blank" rel="noopener">▶ Watch fix videos</a>`;
   return `
     <div class="cause">
       <div class="cause-head">
         <span class="badge ${esc(badgeClass)}">${esc(badgeText)}</span>
-        <span class="name">${esc(c.title)}</span>
+        <span class="name"><span class="cause-ic" aria-hidden="true">${iconFor(c.part)}</span>${esc(c.title)}</span>
         ${subText ? `<span class="likelihood">${esc(subText)}</span>` : ""}
       </div>
       ${c.part ? `<p class="partline"><span class="label">Part:</span> ${esc(c.part)}</p>` : ""}
@@ -92,8 +115,9 @@ function causeBlock(c, badgeClass, badgeText, subText) {
       ${c.code ? `<p class="code"><span class="label">Error code:</span> ${esc(c.code)}</p>` : ""}
       ${c.seeMechanic ? `<p class="mechanic">⚠ Best handled by a mechanic.</p>` : ""}
       <div class="links">
-        <a class="lnk yt" href="${esc(ytURL(c))}" target="_blank" rel="noopener">▶ Watch fix videos</a>
+        ${vidLinks}
         <a class="lnk web" href="${esc(webURL(c))}" target="_blank" rel="noopener">🔎 Read guides</a>
+        ${c.buy ? `<a class="lnk buy" href="${esc(buyURL(c))}" target="_blank" rel="noopener">🛒 Where to buy</a>` : ""}
       </div>
       <div class="fb" data-cause="${esc(c.id)}">
         <span class="fb-q">Did this help?</span>
