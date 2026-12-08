@@ -196,3 +196,39 @@ table.codes td.cm { color: var(--muted); }
 .small { font-size: 0.78rem; }
 .small a { word-break: break-word; }
 .brandbody { margin-top: 4px; }
+
+/* bike spec tags */
+.bikepanel .bikehead { font-size: 1.05rem; }
+.spectags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+.spectags .tag { margin-right: 0; padding: 3px 10px; font-weight: 600; }
+.tag.ev { color: var(--low); border-color: rgba(53,200,138,0.4); background: rgba(53,200,138,0.1); }
+.specnote { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.06); }
+
+/* guided questionnaire */
+.wizbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 6px 0 16px; }
+.dots { display: flex; gap: 6px; }
+.dot { width: 22px; height: 5px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); }
+.dot.on { background: var(--accent); border-color: var(--accent); }
+.dot.done { background: var(--accent); opacity: 0.5; border-color: transparent; }
+.qh { margin: 4px 0 2px; font-size: 1.25rem; }
+.qcats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+@media (min-width: 560px) { .qcats { grid-template-columns: 1fr 1fr 1fr; } }
+.qcat {
+  display: flex; align-items: center; gap: 8px; text-align: left;
+  background: var(--surface); border: 1px solid var(--line); color: var(--text);
+  border-radius: var(--radius); padding: 14px 14px; font-size: 0.95rem; font-weight: 600;
+  cursor: pointer; transition: border-color .15s, background .15s;
+}
+.qcat:hover { border-color: var(--accent); }
+.qcat.on { border-color: var(--accent); background: rgba(255,122,61,0.12); }
+.qcat-ic { font-size: 1.25rem; }
+.qcat-n { margin-left: auto; font-size: 0.72rem; color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
+.qcat.on .qcat-n { color: var(--accent); }
+.wiznav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 20px; }
+.wiznav .btn-ghost { margin-left: 0; }
+.btn-primary {
+  background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent);
+  border-radius: 999px; padding: 11px 22px; font-size: 0.95rem; font-weight: 800; cursor: pointer;
+}
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; filter: none; }

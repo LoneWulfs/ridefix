@@ -7,6 +7,7 @@ const state = {
   dx: new Set(),            // selected symptom ids for multi-symptom diagnosis
   feedback: {},             // causeId -> "up" | "down"
   codesBrand: null,         // brand chosen on the Codes page
+  wiz: { step: 1, cats: new Set() },   // guided-questionnaire progress
 };
 const app = document.getElementById("app");
 
@@ -93,6 +94,19 @@ function iconFor(part) {
   return "🔧";
 }
 
+function coolingLabel(c) {
+  return c === "air" ? "Air-cooled" : c === "oil" ? "Oil-cooled" : c === "liquid" ? "Liquid-cooled" : "";
+}
+function bikeSpecTags(b) {
+  const t = [`<span class="tag">${esc(b.type)}</span>`];
+  if (b.cc) t.push(`<span class="tag">${esc(b.cc)} cc</span>`);
+  const cl = coolingLabel(b.cooling);
+  if (cl) t.push(`<span class="tag">${esc(cl)}</span>`);
+  if (b.powertrain === "ev") t.push(`<span class="tag ev">Electric</span>`);
+  else t.push(`<span class="tag">${b.fi ? "Fuel injection" : "Carburettor"}</span>`);
+  return t.join("");
+}
+
 // ---------- shared cause renderer ----------
 
 function causeBlock(c, badgeClass, badgeText, subText) {
@@ -162,9 +176,14 @@ function homeView() {
     const b = state.bikeById[state.selectedBike];
     if (b) {
       const issues = (b.common || []).map((id) => state.byId[id]).filter(Boolean).map(symptomCard).join("");
-      bikePanel = `<div class="panel note">
-          <strong>${esc(b.name)}</strong> <span class="tag">${esc(b.type)}</span>${b.cc ? `<span class="tag">${esc(b.cc)} cc</span>` : ""}${b.powertrain === "ev" ? `<span class="tag">EV</span>` : (b.fi ? `<span class="tag">FI</span>` : "")}
+      const norm = b.id !== "generic" && b.powertrain !== "ev"
+        ? `<p class="muted small specnote">Specs shown are for the current model. Variants differ by year: today's bikes are <strong>BS6</strong> (OBD-II compliant); pre-2020 versions were BS3/BS4 and some were carburetted. Check your bike's year for its exact spec.</p>`
+        : "";
+      bikePanel = `<div class="panel note bikepanel">
+          <div class="bikehead"><strong>${esc(b.name)}</strong></div>
+          <div class="spectags">${bikeSpecTags(b)}</div>
           <p>${esc(b.note)}</p>
+          ${norm}
         </div>
         <h2>Common on your ${esc(b.name)}</h2>
         <div class="grid">${issues}</div>`;
@@ -180,9 +199,9 @@ function homeView() {
     <input class="search" id="q" type="search" placeholder="Search: won't start, charge, FI light, chain, horn…" autocomplete="off">
     ${bikeSelector()}
     <div id="results"></div>
-    <a class="cta" href="#/diagnose">
+    <a class="cta" href="#/guide">
       <span class="cta-ic" aria-hidden="true">🔎</span>
-      <span><strong>Diagnose by symptoms</strong><br><span class="muted">Tick everything you notice &rarr; get the most likely cause</span></span>
+      <span><strong>Guided diagnosis</strong><br><span class="muted">Answer a couple of questions &rarr; get the most likely cause, with fix videos</span></span>
     </a>
     <div class="panel quick">
       <h2>🛠 Roadside quick help</h2>
@@ -232,7 +251,7 @@ function symptomView(id) {
     <h1>${esc(s.title)}</h1>
     <p class="sub">Likely causes, most common first. Start from the top. ${bikeName() ? `Videos tuned for your <strong>${esc(bikeName())}</strong>.` : ""}</p>
     ${blocks}
-    <a class="cta" href="#/diagnose"><span class="cta-ic" aria-hidden="true">🔎</span><span><strong>Not sure?</strong> Tick several symptoms to narrow it down</span></a>
+    <a class="cta" href="#/guide"><span class="cta-ic" aria-hidden="true">🔎</span><span><strong>Not sure?</strong> Run a guided diagnosis to narrow it down</span></a>
     <div class="panel"><span class="muted">Safety first: for brakes, fuel, or electrical faults you're unsure about, see a mechanic. General guidance, not a repair manual for your exact model.</span>
     <div class="report"><a href="https://github.com/LoneWulfs/ridefix/issues/new" target="_blank" rel="noopener">Spotted a wrong fix or missing problem? Tell us &rarr;</a></div></div>
   `;
@@ -335,6 +354,118 @@ function computeDx() {
 
   out.innerHTML = html +
     `<div class="panel"><span class="muted">Ranking is a heuristic from the symptoms you picked - start with the top cause and work down. For brakes, fuel leaks, or electrical faults you're unsure about, see a mechanic.</span></div>`;
+}
+
+// ---------- guided questionnaire ----------
+
+function guideView() {
+  const vis = visibleSymptoms();
+  const visIds = new Set(vis.map((s) => s.id));
+  [...state.dx].forEach((id) => { if (!visIds.has(id)) state.dx.delete(id); });
+
+  const cats = {};
+  vis.forEach((s) => { (cats[s.category] = cats[s.category] || []).push(s); });
+  const catNames = Object.keys(cats);
+  // drop any chosen category that no longer exists for this powertrain
+  [...state.wiz.cats].forEach((c) => { if (!catNames.includes(c)) state.wiz.cats.delete(c); });
+
+  const w = state.wiz;
+  const totalSteps = 3;
+  const dots = Array.from({ length: totalSteps }, (_, i) =>
+    `<span class="dot ${i + 1 === w.step ? "on" : ""} ${i + 1 < w.step ? "done" : ""}"></span>`).join("");
+  const progress = `<div class="wizbar"><span class="muted small">Step ${w.step} of ${totalSteps}</span><div class="dots">${dots}</div></div>`;
+
+  let body = "";
+
+  if (w.step === 1) {
+    const catIcon = (c) => ({
+      "Starting & Electrical": "🔑", "Engine & Performance": "🏍️", "Fuel & Mileage": "⛽",
+      "Electronics & Sensors": "🔌", "Brakes": "🛑", "Tyres & Wheels": "🛞",
+      "Transmission & Clutch": "⚙️", "Handling & Ride": "🪛", "Electric": "⚡",
+    }[c] || "🔧");
+    const chips = catNames.map((c) =>
+      `<button class="qcat ${state.wiz.cats.has(c) ? "on" : ""}" data-cat="${esc(c)}" type="button">
+        <span class="qcat-ic" aria-hidden="true">${catIcon(c)}</span>${esc(c)}
+        <span class="qcat-n">${cats[c].length}</span>
+      </button>`).join("");
+    body = `
+      <h2 class="qh">Where's the trouble?</h2>
+      <p class="sub">Pick one or more areas. We'll only ask about symptoms that fit.</p>
+      <div class="qcats">${chips}</div>
+      <div class="wiznav">
+        <span></span>
+        <button id="wnext" class="btn-primary" type="button" ${state.wiz.cats.size ? "" : "disabled"}>Next &rarr;</button>
+      </div>`;
+  } else if (w.step === 2) {
+    const chosen = state.wiz.cats.size ? [...state.wiz.cats] : catNames;
+    const groups = chosen.map((cat) => `
+      <fieldset class="dxgroup">
+        <legend>${esc(cat)}</legend>
+        ${(cats[cat] || []).map((s) => `
+          <label class="dxopt">
+            <input type="checkbox" value="${esc(s.id)}" ${state.dx.has(s.id) ? "checked" : ""}>
+            <span>${esc(s.title)}</span>
+          </label>`).join("")}
+      </fieldset>`).join("");
+    body = `
+      <h2 class="qh">What are you noticing?</h2>
+      <p class="sub">Tick <strong>every</strong> symptom you see or hear - the more you tick, the sharper the diagnosis.</p>
+      <div class="dxbar"><span id="dxcount" class="muted"></span></div>
+      ${groups}
+      <p class="sub"><a href="#/diagnose">Prefer one big checklist of all symptoms? &rarr;</a></p>
+      <div class="wiznav">
+        <button id="wback" class="btn-ghost" type="button">&larr; Back</button>
+        <button id="wnext" class="btn-primary" type="button" ${state.dx.size ? "" : "disabled"}>See result &rarr;</button>
+      </div>`;
+  } else {
+    body = `
+      <h2 class="qh">Most likely cause</h2>
+      <p class="sub">Based on the ${state.dx.size} symptom${state.dx.size > 1 ? "s" : ""} you picked${bikeName() ? ` on your <strong>${esc(bikeName())}</strong>` : ""}. Start at the top.</p>
+      <div id="dxresults"></div>
+      <div class="wiznav">
+        <button id="wback" class="btn-ghost" type="button">&larr; Change symptoms</button>
+        <button id="wrestart" class="btn-ghost" type="button">Start over</button>
+      </div>`;
+  }
+
+  app.innerHTML = `
+    <a class="back" href="#/">&larr; Home</a>
+    <h1>Guided diagnosis</h1>
+    ${bikeSelector()}
+    ${progress}
+    ${body}
+  `;
+
+  document.getElementById("bikesel").addEventListener("change", (e) => setBike(e.target.value));
+
+  if (w.step === 1) {
+    app.querySelectorAll(".qcat").forEach((btn) => btn.addEventListener("click", () => {
+      const c = btn.getAttribute("data-cat");
+      if (state.wiz.cats.has(c)) state.wiz.cats.delete(c); else state.wiz.cats.add(c);
+      guideView();
+    }));
+    const nx = document.getElementById("wnext");
+    if (nx) nx.addEventListener("click", () => { if (state.wiz.cats.size) { state.wiz.step = 2; guideView(); } });
+  } else if (w.step === 2) {
+    app.querySelectorAll('.dxopt input[type="checkbox"]').forEach((cb) => cb.addEventListener("change", () => {
+      if (cb.checked) state.dx.add(cb.value); else state.dx.delete(cb.value);
+      const c = document.getElementById("dxcount");
+      if (c) c.textContent = state.dx.size ? `${state.dx.size} selected` : "";
+      const nx = document.getElementById("wnext");
+      if (nx) nx.disabled = !state.dx.size;
+    }));
+    const c = document.getElementById("dxcount");
+    if (c) c.textContent = state.dx.size ? `${state.dx.size} selected` : "";
+    document.getElementById("wback").addEventListener("click", () => { state.wiz.step = 1; guideView(); });
+    document.getElementById("wnext").addEventListener("click", () => { if (state.dx.size) { state.wiz.step = 3; guideView(); } });
+  } else {
+    computeDx();
+    document.getElementById("wback").addEventListener("click", () => { state.wiz.step = 2; guideView(); });
+    document.getElementById("wrestart").addEventListener("click", () => {
+      state.dx.clear(); state.wiz.cats.clear(); state.wiz.step = 1; guideView();
+    });
+  }
+  window.scrollTo(0, 0);
 }
 
 // ---------- error codes reference ----------
@@ -494,6 +625,7 @@ function render() {
   const hash = location.hash || "#/";
   const m = hash.match(/^#\/s\/(.+)$/);
   if (m) { symptomView(decodeURIComponent(m[1])); return; }
+  if (hash.startsWith("#/guide")) { guideView(); return; }
   if (hash.startsWith("#/diagnose")) { diagnoseView(); return; }
   if (hash.startsWith("#/codes")) { codesView(); return; }
   homeView();
