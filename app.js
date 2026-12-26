@@ -16,6 +16,78 @@ const WEIGHT = { high: 3, medium: 2, low: 1 };
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => (
   { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]
 ));
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+// Colloquial + Hinglish phrases layered on top of each symptom's own keywords,
+// so a rider can describe the problem naturally. Kept honest: this is an
+// on-device keyword match, not a chatbot.
+const NL_SYNONYMS = {
+  "wont-start": ["start nahi", "start nahi hoti", "chalu nahi", "chaalu nahi", "chaloo nahi", "band ho gayi", "bike band", "nahi chalti", "won't start", "wont start", "not starting", "starting problem", "crank nahi"],
+  "self-start-weak": ["self nahi", "self weak", "self slow", "button se nahi", "crank slow", "starter slow", "sirf click"],
+  "wont-idle-cold": ["subah", "morning", "thand", "sardi", "cold me", "first start"],
+  "starts-hard-hot": ["garam hone par", "garam hokar", "after riding", "heat soak", "re start"],
+  "battery-drains": ["battery down", "battery dead", "battery baith", "battery khatam", "battery discharge", "battery jaldi"],
+  "starts-then-dies": ["band ho jati", "band ho jaati", "ruk jati", "stall ho", "idle nahi", "chalu hokar band"],
+  "low-mileage": ["average kam", "mileage kam", "mileage gir", "mileage drop", "petrol zyada", "fuel zyada", "kam average"],
+  "chain-noise": ["chain awaaz", "chain noise", "khat khat", "chain dheeli", "chain loose", "chain se awaaz"],
+  "clutch-gears": ["gear nahi", "gear hard", "gear change nahi", "clutch slip", "clutch pakad", "gear change"],
+  "brakes-weak": ["brake kam", "brake fail", "brake soft", "brake nahi lagti", "brake awaaz", "brake loose"],
+  "overheating": ["garam ho jata", "engine garam", "zyada garam", "heat", "temperature zyada"],
+  "vibration": ["kampan", "hilti", "vibrate", "handle hilta"],
+  "puncture": ["punchar", "tyre flat", "hawa nikal", "tyre pankcher", "tube pankcher"],
+  "smoke": ["dhuan", "dhuaan", "white smoke", "kala dhuan"],
+  "lights-electrical": ["light kam", "headlight dim", "light flicker", "light jhilmil", "light ki problem"],
+  "pickup-loss": ["pickup kam", "pickup nahi", "power kam", "power nahi", "slow pickup", "dam nahi"],
+  "misfire-jerky": ["jhatka", "jhatke", "hichki", "misfire", "jerk marti"],
+  "engine-knocking": ["engine khat khat", "knock", "tappet awaaz", "engine awaaz", "ping"],
+  "fuel-smell-leak": ["petrol smell", "petrol ki smell", "petrol leak", "fuel leak", "petrol leak", "leak ho rahi", "petrol gir"],
+  "fi-light-on": ["engine light", "fi light", "check engine", "warning light", "yellow light", "error light"],
+  "horn-not-working": ["horn nahi", "horn band", "horn not", "horn kaam nahi"],
+  "indicators-not-working": ["indicator nahi", "indicator band", "blinker", "turn signal nahi"],
+  "speedo-not-working": ["speedo", "meter nahi", "meter band", "odometer nahi", "console dead"],
+  "pulls-to-side": ["side kheechti", "ek side", "pull karti", "alignment", "steering kheech"],
+  "wheel-bearing-noise": ["humming", "bearing awaaz", "wheel noise", "pahiya awaaz"],
+  "suspension-issue": ["suspension", "fork oil", "bouncy", "shocker", "shock leak", "suspension soft"],
+  "ev-wont-turn-on": ["scooter on nahi", "power on nahi", "dash off", "chalu nahi hoti", "no power"],
+  "ev-range-drop": ["range kam", "range drop", "charge jaldi", "range gir", "battery jaldi khatam"],
+  "ev-wont-charge": ["charge nahi ho", "charging nahi", "not charging", "charge nahi ho rahi"],
+  "ev-slow-charge": ["slow charge", "charging slow", "charge dheere", "der lagti"],
+  "ev-power-cut": ["power cut", "riding me band", "limp mode", "chalte chalte band"],
+  "ev-error-display": ["error code", "error display", "warning display", "fault code"],
+  "ev-overheat": ["battery garam", "motor garam", "scooter garam"],
+};
+
+// On-device natural-language symptom matcher. Returns ranked {id, score, n}.
+function analyzeText(text) {
+  const t = " " + text.toLowerCase().replace(/[^a-z0-9'\s]/g, " ").replace(/\s+/g, " ").trim() + " ";
+  // Only consider EV symptoms when the text (or the chosen bike) actually signals an EV,
+  // so a shared word like "battery" doesn't pull in EV faults on a petrol bike.
+  const evCtx = bikePowertrain() === "ev" ||
+    /\b(ev|electric|scooter|charge|charging|charger|motor|range|kwh|ola|ather|chetak|iqube|vida)\b/.test(t);
+  const results = [];
+  for (const s of visibleSymptoms()) {
+    if (s.power === "ev" && !evCtx) continue;
+    const terms = [...(s.keywords || []), ...(NL_SYNONYMS[s.id] || [])];
+    let score = 0;
+    const hits = new Set();
+    for (let term of terms) {
+      term = term.toLowerCase().trim();
+      if (!term || hits.has(term)) continue;
+      let found, weight;
+      if (term.includes(" ")) {
+        found = t.includes(" " + term + " ") || t.includes(" " + term) || t.includes(term + " ");
+        weight = 1 + term.split(" ").length * 0.5; // reward specific phrases
+      } else {
+        found = new RegExp("\\b" + escapeRe(term) + "\\b").test(t);
+        weight = 1;
+      }
+      if (found) { score += weight; hits.add(term); }
+    }
+    if (score > 0) results.push({ id: s.id, score, n: hits.size });
+  }
+  results.sort((a, b) => b.score - a.score || b.n - a.n);
+  return results;
+}
 
 async function loadData() {
   const [bikes, symptoms, causes, codes] = await Promise.all([
@@ -199,6 +271,10 @@ function homeView() {
     <input class="search" id="q" type="search" placeholder="Search: won't start, charge, FI light, chain, horn…" autocomplete="off">
     ${bikeSelector()}
     <div id="results"></div>
+    <a class="cta cta-ai" href="#/ask">
+      <span class="cta-ic" aria-hidden="true">✨</span>
+      <span><strong>Describe it in your words <span class="ai-badge">AI</span></strong><br><span class="muted">Type the problem (English or Hinglish) &rarr; RideFix finds the likely cause, offline</span></span>
+    </a>
     <a class="cta" href="#/guide">
       <span class="cta-ic" aria-hidden="true">🔎</span>
       <span><strong>Guided diagnosis</strong><br><span class="muted">Answer a couple of questions &rarr; get the most likely cause, with fix videos</span></span>
@@ -354,6 +430,83 @@ function computeDx() {
 
   out.innerHTML = html +
     `<div class="panel"><span class="muted">Ranking is a heuristic from the symptoms you picked - start with the top cause and work down. For brakes, fuel leaks, or electrical faults you're unsure about, see a mechanic.</span></div>`;
+}
+
+// ---------- AI assistant: describe it in your words ----------
+
+const NL_EXAMPLES = [
+  { label: "Morning no-start", text: "bike won't start in the morning and the self just clicks, battery feels weak" },
+  { label: "Mileage + smoke", text: "mileage dropped a lot and there is black smoke from the exhaust, poor pickup" },
+  { label: "Chain + jerks", text: "chain noise and the bike jerks at steady throttle" },
+  { label: "Hinglish", text: "subah start nahi hoti aur battery jaldi baith jaati hai" },
+];
+
+function askView() {
+  app.innerHTML = `
+    <a class="back" href="#/">&larr; Home</a>
+    <h1>Describe it in your words <span class="ai-badge">AI</span></h1>
+    <p class="sub">Tell RideFix what's happening - plain English or Hinglish - and it finds the likely cause. <span class="muted">Runs fully on your phone, offline. Nothing is sent anywhere.</span></p>
+    ${bikeSelector()}
+    <textarea id="nltext" class="nlbox" rows="4" placeholder="e.g. subah start nahi hoti aur battery weak lagti hai&#10;or: loses pickup and black smoke from the exhaust"></textarea>
+    <div class="nlex"><span class="muted small">Try:</span>${NL_EXAMPLES.map((e, i) =>
+      `<button class="exchip" type="button" data-ex="${i}">${esc(e.label)}</button>`).join("")}</div>
+    <div class="wiznav"><span class="muted small" id="nlhint">On-device match - not a chatbot. Always check it against what you see.</span><button id="nlgo" class="btn-primary" type="button">Analyze &rarr;</button></div>
+    <div id="nlout"></div>
+  `;
+
+  document.getElementById("bikesel").addEventListener("change", (e) => setBike(e.target.value));
+
+  const ta = document.getElementById("nltext");
+  app.querySelectorAll(".exchip").forEach((b) => b.addEventListener("click", () => {
+    ta.value = NL_EXAMPLES[+b.getAttribute("data-ex")].text;
+    runNL();
+  }));
+  document.getElementById("nlgo").addEventListener("click", runNL);
+  ta.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); runNL(); }
+  });
+  window.scrollTo(0, 0);
+}
+
+function runNL() {
+  const out = document.getElementById("nlout");
+  const text = (document.getElementById("nltext").value || "").trim();
+  if (!text) { out.innerHTML = `<p class="empty">Type a description above, then tap Analyze.</p>`; return; }
+  const res = analyzeText(text).slice(0, 6);
+  if (!res.length) {
+    out.innerHTML = `<p class="empty">Couldn't match that to a known symptom. Try different words, or <a href="#/guide">use guided diagnosis &rarr;</a></p>`;
+    return;
+  }
+  state.dx = new Set(res.map((r) => r.id));
+  renderNLOut(res);
+}
+
+function renderNLOut(res) {
+  const out = document.getElementById("nlout");
+  const chips = res.map((r) => {
+    const s = state.byId[r.id];
+    if (!s) return "";
+    const on = state.dx.has(r.id);
+    return `<button class="detchip ${on ? "on" : ""}" data-sym="${esc(r.id)}" type="button">${on ? "\u2713 " : "+ "}${esc(s.title)}</button>`;
+  }).join("");
+
+  out.innerHTML = `
+    <div class="panel note">
+      <strong>I read these symptoms</strong>
+      <p class="muted small">Tap to add or remove - the diagnosis updates live. Missing one? <a href="#/guide">Open guided diagnosis &rarr;</a></p>
+      <div class="detchips">${chips}</div>
+    </div>
+    <h2>Most likely cause</h2>
+    <div id="dxresults"></div>
+  `;
+
+  out.querySelectorAll(".detchip").forEach((b) => b.addEventListener("click", () => {
+    const id = b.getAttribute("data-sym");
+    if (state.dx.has(id)) state.dx.delete(id); else state.dx.add(id);
+    renderNLOut(res);
+  }));
+
+  computeDx();
 }
 
 // ---------- guided questionnaire ----------
@@ -625,6 +778,7 @@ function render() {
   const hash = location.hash || "#/";
   const m = hash.match(/^#\/s\/(.+)$/);
   if (m) { symptomView(decodeURIComponent(m[1])); return; }
+  if (hash.startsWith("#/ask")) { askView(); return; }
   if (hash.startsWith("#/guide")) { guideView(); return; }
   if (hash.startsWith("#/diagnose")) { diagnoseView(); return; }
   if (hash.startsWith("#/codes")) { codesView(); return; }
